@@ -73,19 +73,19 @@
       "decisionRelease": {
         "value": "2027-03-01",
         "sourceUrl": "https://ailey.org/training/apply-aileyfordham-bfa-dance-program",
-        "lastVerified": "2026-11-23",
+        "lastVerified": "2026-11-30",
         "cycleStatus": "confirmed_2027",
         "note": "Ailey/Fordham apply page: \"Prospective students will receive a notification of their admission decision from Fordham University in March 2027.\" Page gives month only, not an exact day.",
         "pendingChange": null
       },
-      "notes": "Both the Fordham academic app (Common App) and the Ailey dance application were previously confirmed to share one Nov 1, 2026 deadline; the page now lists split dates (Ailey Nov 6, Fordham Nov 8) — see pendingChange on each deadline above. Re-checked 2026-11-16 and again 2026-11-23: the page still reads \"Applications have closed\" for first-year and no longer displays the Nov 6/Nov 8 split dates at all, so the pendingChange above cannot be further corroborated or refuted this pass — left as-is pending a human decision."
+      "notes": "Both the Fordham academic app (Common App) and the Ailey dance application were previously confirmed to share one Nov 1, 2026 deadline; the page now lists split dates (Ailey Nov 6, Fordham Nov 8) — see pendingChange on each deadline above. Re-checked 2026-11-16, 2026-11-23, and again 2026-11-30: the page still reads \"Applications have closed\" for first-year and no longer displays the Nov 6/Nov 8 split dates at all (it now shows only transfer-cycle dates, Jan-Apr 2027), so the pendingChange above cannot be further corroborated or refuted this pass — left as-is pending a human decision."
     }
   ],
   "artisticSupplement": {
     "portal": {
       "value": "The Ailey School dance application",
       "sourceUrl": "https://ailey.org/training/apply-aileyfordham-bfa-dance-program",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "cycleStatus": "confirmed_2027",
       "note": "",
       "pendingChange": null
@@ -94,7 +94,7 @@
     "fee": {
       "value": "$45 audition fee",
       "sourceUrl": "https://ailey.org/training/apply-aileyfordham-bfa-dance-program",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "cycleStatus": "confirmed_2027",
       "note": "\"$45 audition fee\"; \"Applicants invited to audition are required to submit the audition fee to secure their spot\" (paid after invitation, not at dance-application submission). Separate from the program's $280/year Ailey physical therapy fee (see costs.totalCostOfAttendance note).",
       "pendingChange": null
@@ -115,7 +115,7 @@
     "prescreenRequired": {
       "value": true,
       "sourceUrl": "https://ailey.org/training/apply-aileyfordham-bfa-dance-program",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "cycleStatus": "confirmed_2027",
       "note": "Ailey/Fordham apply page: \"Applicants who show the highest potential will be invited to audition\" — invitation-only after dance-application review.",
       "pendingChange": null

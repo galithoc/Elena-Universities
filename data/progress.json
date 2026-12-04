@@ -364,7 +364,7 @@
       "notes": []
     },
     "suny-purchase": {
-      "roundChoice": null,
+      "roundChoice": "priority",
       "status": "active",
       "decision": null,
       "auditionBooked": {

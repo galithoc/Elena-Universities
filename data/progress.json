@@ -95,16 +95,16 @@
         {
           "id": "app-submitted",
           "label": "Application submitted",
-          "status": "todo",
+          "status": "done",
           "owner": "both",
           "due": null,
           "note": "",
-          "doneOn": null
+          "doneOn": "2026-12-04"
         },
         {
           "id": "audition-registered",
           "label": "Audition registered",
-          "status": "todo",
+          "status": "in_progress",
           "owner": "parents",
           "due": null,
           "note": "",

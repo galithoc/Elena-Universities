@@ -12,7 +12,7 @@ below so the data stays machine-editable, the app keeps working, and
 | Data | Who edits it | Files |
 |------|--------------|-------|
 | **Admissions facts** (deadlines, auditions, aid, program facts) | AI refresh flows + humans via Claude | `data/schools/*.json`, `data/meta.json`, `data/changelog.json` |
-| **Family progress** (round choice, checklists, notes) | The app (GitHub API) + humans via Claude | `data/progress.json` |
+| **Family progress** (round choice, checklists, notes, booked auditions) | The app (GitHub API) + humans via Claude | `data/progress.json` |
 
 **Refresh/research flows edit ONLY `data/schools/*`, `data/changelog.json`, and
 `data/meta.json` (`lastRefresh`). They must NEVER touch `data/progress.json`.**
@@ -77,6 +77,31 @@ a Fact carry stable item `id`s.
    pass.
 6. **Regenerate the ICS after any data change:** `python3 scripts/build_ics.py`.
 
+## The booked audition (`progress.json` → `schools.<slug>.auditionBooked`)
+
+`data/schools/*.json` `auditions[]` holds what a school **advertises** — often a
+dozen dates, of which each Fact stores only the soonest as its canonical value.
+That is not an appointment, and must never be read as one. The date Elena
+actually booked usually arrives by e-mail after a prescreen clears, so no
+refresh can ever discover it; it is family data and lives here:
+
+```json
+"auditionBooked": {
+  "auditionId": "aud-online",        // optional: the published option it matches
+  "date": "2026-12-05",              // ISO; null = nothing booked yet
+  "time": "10:30",                   // optional HH:MM, 24-hour
+  "timezone": "America/New_York",    // IANA — a time without one reads as school-local, not AST
+  "format": "virtual",               // same enum as auditions[].format
+  "location": "online",
+  "note": ""
+}
+```
+
+This is a plain object, NOT a `Fact`: there is no `sourceUrl` or `cycleStatus`,
+because the family is the source. Refresh flows must not touch it.
+`validate.py` warns when a school's `audition-registered` checklist item is done
+but no date is recorded — that gap is the reason the block exists.
+
 ## Serialization (so Python, JS, and hand edits produce identical diffs)
 
 - 2-space indent, UTF-8, non-ASCII kept as-is (`json.dump(..., ensure_ascii=False, indent=2)`).
@@ -91,8 +116,13 @@ a Fact carry stable item `id`s.
 `assets/app.js` `collectDatedItems()` and `scripts/build_ics.py`
 `collect_items()` must extract the SAME set of dated items from a school:
 `app_deadline`, `supplement_deadline`, `audition_registration`, `audition`,
-`scholarship_deadline`, `aid_deadline`, plus global `global` items from
-`meta.json`. If you add a kind, add it in both places.
+`booked_audition`, `scholarship_deadline`, `aid_deadline`, plus global `global`
+items from `meta.json`. If you add a kind, add it in both places.
+
+`booked_audition` is the one kind sourced from `progress.json` rather than a
+school file — see below. When it is set and names an `auditionId`, it REPLACES
+that published audition in both collectors, so the feed never shows the option
+and the booking as two events.
 
 ## Skills
 

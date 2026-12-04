@@ -277,8 +277,29 @@ table.compare td .badge{margin-left:4px}
 
 @media print{
   body{background:#fff;color:#000;background-image:none}
-  body::before,body::after,.lights,.nav,.subscribe,.filterbar,.addnote,.toast,.nav-gear{display:none}
+  body::before,body::after,.lights,.nav,.subscribe,.filterbar,.addnote,.bookedform,.toast,.savestate,.nav-gear{display:none}
   .card,.up-item,.school-card,.region{box-shadow:none;border:1px solid #ccc;background:#fff;break-inside:avoid}
   h1,h2,h3,.month{color:#000}
   .credit,.foot-brand{color:#555}
 }
+
+/* booked-audition form (the appointment the family entered, not a published date) */
+.bookedform{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;
+  margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.bookedform label{display:flex;flex-direction:column;gap:4px;font-family:var(--sans);
+  font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.bookedform label.wide{grid-column:1/-1}
+.bookedform input,.bookedform select{font-family:var(--sans);font-size:14px;padding:9px 11px;
+  background:var(--paper);border:1px solid var(--line-2);color:var(--ink);border-radius:2px;
+  text-transform:none;letter-spacing:0}
+.bookedform input:focus,.bookedform select:focus{outline:none;border-color:var(--gold)}
+.bookedform .row-tags{grid-column:1/-1;margin-top:2px}
+
+/* save-queue status pill — persistent, unlike the transient toast */
+.savestate{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:41;
+  font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:9px 15px;border-radius:2px;background:var(--card);border:1px solid var(--line-2);color:var(--ink-soft)}
+.savestate.saving,.savestate.pending{color:var(--gold);border-color:var(--gold)}
+.savestate.saved{color:#7fbf7f;border-color:rgba(127,191,127,.5)}
+.savestate.local{color:#d9a441;border-color:rgba(217,164,65,.5)}
+.savestate.error{color:#e0756b;border-color:rgba(224,117,107,.6);cursor:pointer}

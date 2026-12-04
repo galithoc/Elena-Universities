@@ -46,6 +46,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -144,6 +153,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -242,6 +260,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -340,6 +367,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -438,6 +474,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -536,6 +581,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -634,6 +688,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -732,6 +795,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",
@@ -837,6 +909,15 @@
       "roundChoice": null,
       "status": "active",
       "decision": null,
+      "auditionBooked": {
+        "auditionId": null,
+        "date": null,
+        "time": null,
+        "timezone": null,
+        "format": null,
+        "location": null,
+        "note": ""
+      },
       "checklist": [
         {
           "id": "supp-essays",

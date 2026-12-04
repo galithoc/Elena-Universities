@@ -606,22 +606,22 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:arizona-aud-jan@elena-universities
-DTSTAMP:20261130T000000Z
+UID:arizona-audition-booked@elena-universities
+DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
-SUMMARY:✈️ Arizona: In-person — January on-campus
-DESCRIPTION:Tucson\, AZ
-CATEGORIES:audition
+SUMMARY:🎫 Arizona: audition — Tucson\, AZ
+DESCRIPTION:08:00
+CATEGORIES:booked_audition
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:✈️ Arizona: In-person — January on-campus
+DESCRIPTION:🎫 Arizona: audition — Tucson\, AZ
 TRIGGER:-P7D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:✈️ Arizona: In-person — January on-campus
+DESCRIPTION:🎫 Arizona: audition — Tucson\, AZ
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

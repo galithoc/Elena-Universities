@@ -136,36 +136,106 @@ function b64encode(str) { return btoa(unescape(encodeURIComponent(str))); }
 function b64decode(str) { return decodeURIComponent(escape(atob(str))); }
 function authHeaders(token) { return { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }; }
 
-async function ghSaveProgress(mutator, message) {
-  const token = ghToken();
-  const api = `https://api.github.com/repos/${REPO}/contents/data/progress.json`;
-  const get = await fetch(`${api}?ref=${BRANCH}`, { headers: authHeaders(token), cache: 'no-cache' });
-  if (!get.ok) throw new Error(`GET ${get.status}`);
-  const cur = await get.json();
-  const remote = JSON.parse(b64decode(cur.content));
-  mutator(remote); remote.updated = todayISO();
-  const put = await fetch(api, {
-    method: 'PUT', headers: authHeaders(token),
-    body: JSON.stringify({ message, content: b64encode(JSON.stringify(remote, null, 2) + '\n'), sha: cur.sha, branch: BRANCH }),
-  });
-  if (!put.ok) throw new Error(`PUT ${put.status}`);
-  STATE.progress = remote;
+// ── save queue ─────────────────────────────────────────────────────────────
+// A tap applies locally and renders at once; the network write is debounced and
+// coalesced, so a burst of taps costs ONE GET + ONE PUT and lands as ONE commit
+// instead of a round trip per tap. Taps made while a save is in flight are kept
+// and replayed onto the server's copy, so nothing is silently dropped.
+const SAVE_DELAY = 900;
+const SAVEQ = { pending: [], timer: null, inFlight: false, lastError: '' };
+
+function queuedCount() { return SAVEQ.pending.length + (SAVEQ.inFlight ? 1 : 0); }
+
+function setSaveState(state, detail) {
+  const el = $('#savestate'); if (!el) return;
+  const n = SAVEQ.pending.length;
+  const text = {
+    pending: n > 1 ? `${n} changes queued…` : 'Change queued…',
+    saving: 'Saving…',
+    saved: 'All changes saved',
+    local: 'Local only — not saved',
+    error: `Save failed${detail ? ` (${detail})` : ''} — tap to retry`,
+  }[state] || '';
+  el.textContent = text;
+  el.className = `savestate ${state}`;
+  el.hidden = !text;
+  if (state === 'saved') setTimeout(() => { if (el.className === 'savestate saved') el.hidden = true; }, 2500);
 }
+
+function scheduleFlush(delay) {
+  clearTimeout(SAVEQ.timer);
+  SAVEQ.timer = setTimeout(flushSaves, delay === undefined ? SAVE_DELAY : delay);
+}
+
+async function flushSaves() {
+  clearTimeout(SAVEQ.timer);
+  if (SAVEQ.inFlight || !SAVEQ.pending.length) return;
+  if (!ghToken()) {
+    const last = SAVEQ.pending[SAVEQ.pending.length - 1];
+    SAVEQ.pending.length = 0;
+    copySnippet(last.humanAction);
+    setSaveState('local');
+    return;
+  }
+  const batch = SAVEQ.pending.splice(0);
+  SAVEQ.inFlight = true;
+  setSaveState('saving');
+  try {
+    await ghSaveProgress(batch);
+    SAVEQ.lastError = '';
+    setSaveState(SAVEQ.pending.length ? 'pending' : 'saved');
+  } catch (e) {
+    // put the batch back, newest-last, so a retry replays them in order
+    SAVEQ.pending.unshift(...batch);
+    SAVEQ.lastError = e.message || 'error';
+    copySnippet(batch[batch.length - 1].humanAction);
+    setSaveState('error', SAVEQ.lastError);
+  } finally {
+    SAVEQ.inFlight = false;
+    if (SAVEQ.pending.length && !SAVEQ.lastError) scheduleFlush();
+  }
+}
+
+function retrySaves() { SAVEQ.lastError = ''; flushSaves(); }
+
 function copySnippet(action) {
   const text = `In the elena-universities repo, ${action}. Edit data/progress.json per CLAUDE.md, then commit and push.`;
   STATE._lastSnippet = text;
   if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
   return text;
 }
-async function persist(mutator, message, humanAction) {
-  if (ghToken()) {
-    try { await ghSaveProgress(mutator, message); render(); toast('Saved · visible to the family shortly'); }
-    catch (e) { copySnippet(humanAction); toast('Save failed — Claude snippet copied instead'); }
-  } else {
-    copySnippet(humanAction);
-    toast('Local only — snippet copied; paste into Claude (or add a token in ⚙) to save for everyone');
-  }
+async function ghSaveProgress(batch) {
+  const token = ghToken();
+  const api = `https://api.github.com/repos/${REPO}/contents/data/progress.json`;
+  const get = await fetch(`${api}?ref=${BRANCH}`, { headers: authHeaders(token), cache: 'no-cache' });
+  if (!get.ok) throw new Error(`GET ${get.status}`);
+  const cur = await get.json();
+  const remote = JSON.parse(b64decode(cur.content));
+  batch.forEach(j => j.mutator(remote));
+  remote.updated = todayISO();
+  const message = batch.length === 1
+    ? batch[0].message
+    : `progress: ${batch.length} updates (via app)\n\n`
+      + batch.map(j => `- ${j.message.replace(/^progress: /, '').replace(/ \(via app\)$/, '')}`).join('\n');
+  const put = await fetch(api, {
+    method: 'PUT', headers: authHeaders(token),
+    body: JSON.stringify({ message, content: b64encode(JSON.stringify(remote, null, 2) + '\n'), sha: cur.sha, branch: BRANCH }),
+  });
+  if (!put.ok) throw new Error(`PUT ${put.status}`);
+  // Taps made while this was in flight are already in STATE.progress but not in
+  // the copy we just fetched — replay them so adopting `remote` keeps them on
+  // screen. The next flush re-applies them to a fresh GET, which is a different
+  // object, so nothing is advanced twice.
+  SAVEQ.pending.forEach(j => j.mutator(remote));
+  STATE.progress = remote;
+  render();
 }
+function persist(mutator, message, humanAction) {
+  SAVEQ.pending.push({ mutator, message, humanAction });
+  setSaveState(SAVEQ.inFlight ? 'saving' : 'pending');
+  if (!SAVEQ.inFlight) scheduleFlush();
+}
+
 const NEXT_STATUS = { todo: 'in_progress', in_progress: 'done', done: 'todo', blocked: 'todo', na: 'todo' };
 function cycleCheck(scope, itemId) {
   const mutate = p => {
@@ -678,6 +748,7 @@ document.addEventListener('click', e => {
   }
   else if (a === 'clear-booked') setAuditionBooked(t.dataset.school,
     { auditionId: null, date: null, time: null, timezone: null, format: null, location: null, note: '' });
+  else if (a === 'retry-saves') retrySaves();
   else if (a === 'cal-filter') { STATE.calFilter = t.dataset.f; render(); }
   else if (a === 'copy-ics') { if (navigator.clipboard) navigator.clipboard.writeText(t.dataset.url); toast('Feed URL copied'); }
   else if (a === 'save-token') { const v = $('#token-input').value.trim(); if (v) { localStorage.setItem(LS_TOKEN, v); toast('Token saved to this browser'); closeSettings(); render(); } }
@@ -688,5 +759,12 @@ $('#close-settings').addEventListener('click', closeSettings);
 $('#settings-backdrop').addEventListener('click', closeSettings);
 window.addEventListener('hashchange', route);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) flushSaves(); });
+window.addEventListener('beforeunload', e => {
+  if (!queuedCount()) return;
+  flushSaves();
+  e.preventDefault(); e.returnValue = '';
+});
 
 boot();

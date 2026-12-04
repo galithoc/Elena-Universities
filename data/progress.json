@@ -906,7 +906,7 @@
       ]
     },
     "boston-conservatory": {
-      "roundChoice": null,
+      "roundChoice": "ra",
       "status": "active",
       "decision": null,
       "auditionBooked": {

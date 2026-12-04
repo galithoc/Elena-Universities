@@ -380,30 +380,6 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:boston-conservatory-aud-contemp@elena-universities
-DTSTAMP:20261123T000000Z
-DTSTART;VALUE=DATE:20261114
-DTEND;VALUE=DATE:20261115
-SUMMARY:✈️ Boston Conservatory: Live audition — Contemporary Dance Pe
- rformance [unconfirmed — last year's date]
-DESCRIPTION:Boston\, MA (+ tour: Atlanta\, Chicago\, New York\, Los Angeles
- )
-CATEGORIES:audition
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Boston Conservatory: Live audition — Contemporary Danc
- e Performance [unconfirmed — last year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Boston Conservatory: Live audition — Contemporary Danc
- e Performance [unconfirmed — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:chapman-aid-priority@elena-universities
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261115
@@ -646,6 +622,26 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:✈️ Arizona: In-person — January on-campus
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:boston-conservatory-audition-booked@elena-universities
+DTSTAMP:20261204T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:🎫 Boston Conservatory: audition — Boston\, MA
+DESCRIPTION:08:30
+CATEGORIES:booked_audition
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎫 Boston Conservatory: audition — Boston\, MA
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎫 Boston Conservatory: audition — Boston\, MA
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

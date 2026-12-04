@@ -689,12 +689,12 @@
       "status": "active",
       "decision": null,
       "auditionBooked": {
-        "auditionId": null,
-        "date": null,
-        "time": null,
-        "timezone": null,
-        "format": null,
-        "location": null,
+        "auditionId": "aud-inperson",
+        "date": "2026-12-05",
+        "time": "08:30",
+        "timezone": "Pacific/ CA",
+        "format": "in_person",
+        "location": "Orange, CA",
         "note": ""
       },
       "checklist": [

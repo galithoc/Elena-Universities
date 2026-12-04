@@ -264,9 +264,9 @@
         "auditionId": "aud-nyc",
         "date": "2027-02-05",
         "time": "16:00",
-        "timezone": null,
+        "timezone": "America/New_York",
         "format": "in_person",
-        "location": null,
+        "location": "Downtown Manhattan campus, New York, NY",
         "note": ""
       },
       "checklist": [
@@ -692,7 +692,7 @@
         "auditionId": "aud-inperson",
         "date": "2026-12-05",
         "time": "08:30",
-        "timezone": "Pacific/ CA",
+        "timezone": "America/Los_Angeles",
         "format": "in_person",
         "location": "Orange, CA",
         "note": ""

@@ -43,7 +43,7 @@
   },
   "schools": {
     "fordham-ailey": {
-      "roundChoice": null,
+      "roundChoice": "priority",
       "status": "active",
       "decision": null,
       "auditionBooked": {

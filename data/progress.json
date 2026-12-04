@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-14",
+  "updated": "2026-12-04",
   "global": {
     "checklist": [
       {
@@ -291,7 +291,7 @@
         {
           "id": "audition-registered",
           "label": "Audition registered",
-          "status": "todo",
+          "status": "in_progress",
           "owner": "parents",
           "due": null,
           "note": "",

@@ -30,6 +30,7 @@ CHECK_STATUS = {"todo", "in_progress", "done", "blocked", "na"}
 CHECK_OWNER = {"elena", "parents", "both"}
 SCHOOL_STATUS = {"active", "applied", "admitted", "denied", "waitlisted", "withdrawn"}
 CHANGELOG_TYPES = {"confirmed", "changed", "new", "proposed", "resolved", "added_school", "note"}
+BOOKED_KEYS = {"auditionId", "date", "time", "timezone", "format", "location", "note"}
 DATE_KEYS = {"academicDeadline", "artsSupplementDeadline", "decisionRelease", "deadline",
              "date", "registrationOpens", "registrationDeadline", "priorityDeadline"}
 FACT_KEYS = {"value", "sourceUrl", "lastVerified", "cycleStatus"}
@@ -201,7 +202,49 @@ def check_bijection(meta_ids):
         err(f"data/schools/{sid}.json exists but '{sid}' is not in meta.schools")
 
 
-def check_progress(meta_ids, round_ids_by_school):
+def check_booked(ctx, booked, audition_ids):
+    """Validate a school's auditionBooked block — the appointment the family took.
+
+    Published audition dates live in data/schools/*.json and are whatever the
+    school advertises, often several options of which the tracker stores only
+    the soonest. This block is the date Elena actually booked, so it is the one
+    that can be trusted for travel.
+    """
+    if booked is None:
+        return
+    if not isinstance(booked, dict):
+        err(f"{ctx}: auditionBooked must be null or an object")
+        return
+    extra = set(booked) - BOOKED_KEYS
+    if extra:
+        err(f"{ctx}: auditionBooked has unknown key(s) {sorted(extra)}")
+    d = booked.get("date")
+    if d is not None and parse_iso(d) is None:
+        err(f"{ctx}: auditionBooked.date {d!r} is not YYYY-MM-DD")
+    t = booked.get("time")
+    if t is not None:
+        try:
+            datetime.strptime(t, "%H:%M")
+        except (ValueError, TypeError):
+            err(f"{ctx}: auditionBooked.time {t!r} is not HH:MM (24-hour)")
+    fmt = booked.get("format")
+    if fmt is not None and fmt not in AUD_FORMATS:
+        err(f"{ctx}: auditionBooked.format {fmt!r} not in {sorted(AUD_FORMATS)}")
+    aid = booked.get("auditionId")
+    if aid is not None and aid not in audition_ids:
+        err(f"{ctx}: auditionBooked.auditionId {aid!r} is not an audition id in that school's file")
+    for k in ("timezone", "location", "note"):
+        if booked.get(k) is not None and not isinstance(booked[k], str):
+            err(f"{ctx}: auditionBooked.{k} must be a string or null")
+    # A time with no date pins nothing, and a time with no zone is ambiguous for
+    # an applicant in AST auditioning on mainland time.
+    if t and not d:
+        err(f"{ctx}: auditionBooked.time is set but date is null")
+    if t and not booked.get("timezone"):
+        warn(f"{ctx}: auditionBooked has a time but no timezone — read as school-local, which is not AST")
+
+
+def check_progress(meta_ids, round_ids_by_school, audition_ids_by_school):
     p = load(DATA / "progress.json")
     if p is None:
         return
@@ -221,6 +264,18 @@ def check_progress(meta_ids, round_ids_by_school):
         dup_ids(f"progress[{sid}]", sp.get("checklist", []), "checklist")
         for it in sp.get("checklist", []):
             _check_item(f"progress[{sid}]", it, sid=sid)
+        booked = sp.get("auditionBooked")
+        check_booked(f"progress.json[{sid}]", booked, audition_ids_by_school.get(sid, set()))
+        # An audition registered with no booked date is the gap this block exists
+        # to close: the real date arrives by email and lives nowhere else.
+        st_by_id = {it.get("id"): it.get("status") for it in sp.get("checklist", [])}
+        bdate = (booked or {}).get("date")
+        if st_by_id.get("audition-registered") == "done" and not bdate:
+            warn(f"progress.json[{sid}]: 'audition-registered' is done but auditionBooked.date is null"
+                 " — the booked date is recorded nowhere")
+        bd = parse_iso(bdate)
+        if bd and bd < TODAY and st_by_id.get("audition-done") not in {"done", "na"}:
+            warn(f"progress.json[{sid}]: booked audition {bd} has passed but 'audition-done' is not done")
         # warn: roundChoice still null after Sept 1, 2026
         if rc is None and TODAY >= date(2026, 9, 1):
             warn(f"progress.json[{sid}]: no round chosen yet (roundChoice is null)")
@@ -273,12 +328,14 @@ def main():
     meta_ids = check_meta()
     check_bijection(meta_ids)
     round_ids_by_school = {}
+    audition_ids_by_school = {}
     for path in sorted(SCHOOLS_DIR.glob("*.json")):
         s = load(path)
         if s and path.stem != "_template":
             round_ids_by_school[path.stem] = {r.get("id") for r in s.get("rounds", [])}
+            audition_ids_by_school[path.stem] = {a.get("id") for a in s.get("auditions", [])}
         check_school(path, meta_ids)
-    check_progress(meta_ids, round_ids_by_school)
+    check_progress(meta_ids, round_ids_by_school, audition_ids_by_school)
     check_changelog(meta_ids)
     cross_checks(meta_ids)
 

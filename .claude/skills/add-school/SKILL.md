@@ -35,7 +35,8 @@ Add one school to the tracker. Read `CLAUDE.md` first (the data contract).
    `meta.regions.<region>.schools[]`, creating a new region entry if needed.
 
 5. **Seed progress.** Add a `data/progress.json` entry under `schools.<slug>` with
-   `roundChoice: null`, `status: "active"`, `decision: null`, empty `notes`, and
+   `roundChoice: null`, `status: "active"`, `decision: null`, an all-null
+   `auditionBooked` block (see CLAUDE.md), empty `notes`, and
    the standard 10-item checklist (copy the shape from an existing school:
    supp-essays, recs-requested, prescreen-filmed, prescreen-submitted,
    app-submitted, audition-registered, travel-booked, audition-done, aid-docs,

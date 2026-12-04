@@ -9,7 +9,8 @@ committed file in CI.
 
 collect_items() MUST stay in sync with assets/app.js collectDatedItems() —
 same 'kinds' (see CLAUDE.md): app_deadline, supplement_deadline,
-audition_registration, audition, scholarship_deadline, aid_deadline, global.
+audition_registration, audition, booked_audition, scholarship_deadline,
+aid_deadline, global.
 
 Usage:
   python3 scripts/build_ics.py           # write elena-deadlines.ics
@@ -26,6 +27,7 @@ OUT = ROOT / "elena-deadlines.ics"
 
 PREFIX = {"app_deadline": "⏰", "supplement_deadline": "\U0001f3ac",
           "audition_registration": "⏰", "audition": "✈️",
+          "booked_audition": "\U0001f3ab",
           "scholarship_deadline": "\U0001f4b0", "aid_deadline": "\U0001f4b0",
           "global": "\U0001f4c5"}
 
@@ -126,9 +128,23 @@ def collect_items(meta, schools, progress):
                 add(sid, f"round-{rnd['id']}-supp", "supplement_deadline", got[0], got[1],
                     f"{short}: artistic supplement due")
 
+        # the audition she actually booked — supersedes the published option it
+        # points at, because a school often lists several and the school file
+        # stores only the soonest. Family-entered (progress.json), so there is
+        # no source Fact to carry a cycleStatus.
+        booked = sp.get("auditionBooked") or {}
+        booked_dt = parse_iso(booked.get("date"))
+        booked_for = booked.get("auditionId") if booked_dt else None
+
         # auditions (+ their registration deadlines)
         for a in school.get("auditions", []):
             if a.get("status") == "cancelled":
+                continue
+            if booked_for and a["id"] == booked_for:
+                gotr = fv(a.get("registrationDeadline"))
+                if gotr:
+                    add(sid, f"{a['id']}-reg", "audition_registration", gotr[0], gotr[1],
+                        f"{short}: register for {a.get('label','audition')}")
                 continue
             got = fv(a.get("date"))
             if got:
@@ -139,6 +155,20 @@ def collect_items(meta, schools, progress):
             if gotr:
                 add(sid, f"{a['id']}-reg", "audition_registration", gotr[0], gotr[1],
                     f"{short}: register for {a.get('label','audition')}")
+
+        if booked_dt:
+            where = booked.get("location") or ""
+            when = booked.get("time") or ""
+            tz = booked.get("timezone") or ""
+            detail = " ".join(x for x in (when, tz) if x)
+            items.append({"uid": f"{sid}-audition-booked@elena-universities",
+                          "dt": booked_dt, "kind": "booked_audition",
+                          "cycleStatus": "confirmed_2027",
+                          "dtstamp": (progress or {}).get("updated"),
+                          "summary_label": f"{short}: audition"
+                                           + (f" — {where}" if where else ""),
+                          "description": " · ".join(
+                              x for x in (detail, booked.get("note") or "") if x)})
 
         # scholarships
         for sc in school.get("scholarships", []):

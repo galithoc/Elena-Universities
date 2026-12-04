@@ -12,7 +12,8 @@ const LS_SEEN = 'elena_uni_seen_cl';
 
 const KIND_PREFIX = {
   app_deadline: '⏰', supplement_deadline: '🎬', audition_registration: '⏰',
-  audition: '✈️', scholarship_deadline: '💰', aid_deadline: '💰', global: '📅',
+  audition: '✈️', booked_audition: '🎫',
+  scholarship_deadline: '💰', aid_deadline: '💰', global: '📅',
 };
 
 const STATE = { meta: null, schools: {}, order: [], progress: null, changelog: null, calFilter: 'all' };
@@ -43,6 +44,13 @@ function countdownText(iso) {
   if (n < 0) return { n: Math.abs(n), u: n === -1 ? 'day ago' : 'days ago', over: true };
   if (n === 0) return { n: 'Today', u: '', over: false };
   return { n, u: n === 1 ? 'day' : 'days', over: false };
+}
+
+// countdownText() returns {n,u,over} for the dashboard's two-line pill; the
+// booked-audition tag needs it as one short string.
+function bkCountdown(iso) {
+  const c = countdownText(iso);
+  return c.u ? `${c.n} ${c.u}` : String(c.n);
 }
 
 // ── facts ────────────────────────────────────────────────────────────────
@@ -93,10 +101,22 @@ function collectDatedItems() {
     const sup = s.artisticSupplement || {};
     if (fv(sup.deadline)) push(sid, 'supplement', 'supplement_deadline', sup.deadline, `${short}: prescreen / supplement due`);
     else if (rnd && fv(rnd.artsSupplementDeadline)) push(sid, `round-${rnd.id}-supp`, 'supplement_deadline', rnd.artsSupplementDeadline, `${short}: artistic supplement due`);
+    // the audition she actually booked supersedes the published option it points
+    // at: schools list several and the school file keeps only the soonest.
+    const bsp = STATE.progress.schools[sid] || {};
+    const bk = bsp.auditionBooked || {};
+    const bkFor = bk.date ? bk.auditionId : null;
     (s.auditions || []).forEach(a => {
       if (a.status === 'cancelled') return;
-      push(sid, a.id, 'audition', a.date, `${short}: ${a.label}`, a.city);
+      if (!(bkFor && a.id === bkFor))
+        push(sid, a.id, 'audition', a.date, `${short}: ${a.label}`, a.city);
       push(sid, `${a.id}-reg`, 'audition_registration', a.registrationDeadline, `${short}: register for ${a.label}`);
+    });
+    if (bk.date) items.push({
+      schoolId: sid, id: 'audition-booked', kind: 'booked_audition',
+      date: bk.date.slice(0, 10), fact: { cycleStatus: 'confirmed_2027' },
+      label: `${short}: audition${bk.location ? ` — ${bk.location}` : ''}`,
+      city: bk.location || '',
     });
     (s.scholarships || []).forEach(sc => push(sid, sc.id, 'scholarship_deadline', sc.deadline, `${short}: ${sc.name} deadline`));
     push(sid, 'aid-priority', 'aid_deadline', (s.financialAid || {}).priorityDeadline, `${short}: FAFSA/CSS priority`);
@@ -162,6 +182,14 @@ function setRound(sid, roundId) {
   const mutate = p => { if (p.schools[sid]) p.schools[sid].roundChoice = roundId; };
   mutate(STATE.progress); render();
   persist(mutate, `progress: ${sid} round → ${roundId} (via app)`, `set roundChoice to "${roundId}" for ${sid}`);
+}
+function setAuditionBooked(sid, booked) {
+  const mutate = p => { if (p.schools[sid]) p.schools[sid].auditionBooked = booked; };
+  mutate(STATE.progress); render();
+  const short = (STATE.schools[sid] || {}).shortName || sid;
+  const what = booked.date ? `${booked.date}${booked.time ? ' ' + booked.time : ''}` : 'cleared';
+  persist(mutate, `progress: ${sid} audition booked → ${what} (via app)`,
+    booked.date ? `set auditionBooked for ${short} to ${what}` : `clear auditionBooked for ${short}`);
 }
 function addNote(sid, text) {
   if (!text.trim()) return;
@@ -320,6 +348,35 @@ function factLine(label, fact, opts = {}) {
   return out;
 }
 
+// The appointment the family booked. Published audition dates are whatever the
+// school advertises; the real one arrives by e-mail after a prescreen clears, so
+// it lives in progress.json and nothing else can supply it.
+function bookedFormHTML(sid, s, bk) {
+  const sel = (a, b) => (a === b ? ' selected' : '');
+  const id = k => `bk-${k}-${sid}`;
+  let f = `<div class="bookedform">
+    <label>Date<input type="date" id="${esc(id('date'))}" value="${esc(bk.date || '')}"></label>
+    <label>Time<input type="time" id="${esc(id('time'))}" value="${esc(bk.time || '')}"></label>
+    <label>Time zone<input type="text" id="${esc(id('tz'))}" placeholder="America/New_York" value="${esc(bk.timezone || '')}"></label>
+    <label>Format<select id="${esc(id('fmt'))}"><option value="">—</option>`;
+  ['in_person', 'virtual', 'hybrid'].forEach(v => {
+    f += `<option value="${v}"${sel(bk.format, v)}>${v.replace('_', ' ')}</option>`;
+  });
+  f += `</select></label>
+    <label>Location<input type="text" id="${esc(id('loc'))}" placeholder="Orange, CA / online" value="${esc(bk.location || '')}"></label>
+    <label>Which listed option<select id="${esc(id('aud'))}"><option value="">— not one of them —</option>`;
+  (s.auditions || []).filter(a => a.status !== 'cancelled').forEach(a => {
+    f += `<option value="${esc(a.id)}"${sel(bk.auditionId, a.id)}>${esc(a.label)}</option>`;
+  });
+  f += `</select></label>
+    <label class="wide">Note<input type="text" id="${esc(id('note'))}" placeholder="e.g. pre-recorded ballet due 48h ahead" value="${esc(bk.note || '')}"></label>
+    <div class="row-tags">
+      <button class="btn primary" data-action="save-booked" data-school="${esc(sid)}">Save booked date</button>
+      ${bk.date ? `<button class="btn" data-action="clear-booked" data-school="${esc(sid)}">Clear</button>` : ''}
+    </div></div>`;
+  return f;
+}
+
 function renderSchoolDetail(id) {
   const s = STATE.schools[id];
   if (!s) return '<div class="empty">School not found. <a class="src-link" href="#/schools">Back to schools</a></div>';
@@ -367,6 +424,26 @@ function renderSchoolDetail(id) {
 
   // auditions
   h += '<div class="sec-title">Auditions</div>';
+  // booked audition (hers) before the published options (theirs)
+  const bk = sp.auditionBooked || {};
+  const bkOpt = (s.auditions || []).find(a => a.id === bk.auditionId);
+  h += `<div class="card" style="--accent:${esc(s.accent)}"><h3>🎫 Booked audition</h3>`;
+  if (bk.date) {
+    const virt = bk.format === 'virtual' || bk.format === 'hybrid';
+    h += `<div class="fact-line"><div class="lbl">When</div><div class="val tabular">${fmtDate(bk.date)}`
+      + (bk.time ? ` · ${esc(bk.time)}${bk.timezone ? ` (${esc(bk.timezone)})` : ''}` : '')
+      + ` <span class="tag">${esc(bkCountdown(bk.date))}</span></div></div>`;
+    if (bk.format || bk.location)
+      h += `<div class="fact-line"><div class="lbl">Where</div><div class="val">`
+        + (bk.format ? `<span class="tag ${virt ? 'virtual' : ''}">${esc(bk.format.replace('_', ' '))}</span> ` : '')
+        + `${esc(bk.location || '')}</div></div>`;
+    if (bkOpt) h += `<div class="fact-line"><div class="lbl">Listed as</div><div class="val">${esc(bkOpt.label)}</div></div>`;
+    if (bk.note) h += `<div class="fact-note" style="margin-top:6px">${esc(bk.note)}</div>`;
+  } else {
+    h += `<div class="sec-sub" style="margin:0">Not recorded. Schools e-mail the real date once a prescreen clears — the dates below are only the options they advertise, so the one she booked has to be entered here.</div>`;
+  }
+  h += bookedFormHTML(id, s, bk) + '</div>';
+
   (s.auditions || []).forEach(a => {
     const virtual = a.format === 'virtual' || a.format === 'hybrid';
     h += `<div class="card" style="--accent:${esc(s.accent)}"><h3>${esc(a.label)}</h3>
@@ -488,7 +565,7 @@ function renderCalendar() {
     </div>
     <p class="muted" style="margin-top:8px">Google Calendar → “Other calendars → From URL”. It refreshes every ~12–24h.</p></div>`;
   h += '<div class="filterbar">' + filters.map(f => `<button data-action="cal-filter" data-f="${f}" class="${STATE.calFilter === f ? 'on' : ''}">${flabel[f]}</button>`).join('') + '</div>';
-  const items = all.filter(i => STATE.calFilter === 'all' || i.kind === STATE.calFilter || (STATE.calFilter === 'audition' && i.kind === 'audition_registration'));
+  const items = all.filter(i => STATE.calFilter === 'all' || i.kind === STATE.calFilter || (STATE.calFilter === 'audition' && (i.kind === 'audition_registration' || i.kind === 'booked_audition')));
   let cur = '';
   items.forEach(i => {
     const mk = monthKey(i.date);
@@ -592,6 +669,15 @@ document.addEventListener('click', e => {
   if (a === 'cycle-check') cycleCheck(t.dataset.scope, t.dataset.item);
   else if (a === 'set-round') setRound(t.dataset.school, t.dataset.round);
   else if (a === 'add-note') { const inp = $(`#note-input-${CSS.escape(t.dataset.school)}`); if (inp) { addNote(t.dataset.school, inp.value); inp.value = ''; } }
+  else if (a === 'save-booked') {
+    const sid = t.dataset.school, q = k => { const el = $(`#bk-${k}-${CSS.escape(sid)}`); return el ? el.value.trim() : ''; };
+    const date = q('date');
+    if (!date) { toast('Pick a date first'); return; }
+    setAuditionBooked(sid, { auditionId: q('aud') || null, date, time: q('time') || null,
+      timezone: q('tz') || null, format: q('fmt') || null, location: q('loc') || null, note: q('note') });
+  }
+  else if (a === 'clear-booked') setAuditionBooked(t.dataset.school,
+    { auditionId: null, date: null, time: null, timezone: null, format: null, location: null, note: '' });
   else if (a === 'cal-filter') { STATE.calFilter = t.dataset.f; render(); }
   else if (a === 'copy-ics') { if (navigator.clipboard) navigator.clipboard.writeText(t.dataset.url); toast('Feed URL copied'); }
   else if (a === 'save-token') { const v = $('#token-input').value.trim(); if (v) { localStorage.setItem(LS_TOKEN, v); toast('Token saved to this browser'); closeSettings(); render(); } }

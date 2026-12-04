@@ -77,11 +77,11 @@
         {
           "id": "prescreen-submitted",
           "label": "Prescreen / artistic supplement submitted",
-          "status": "in_progress",
+          "status": "done",
           "owner": "both",
           "due": null,
           "note": "",
-          "doneOn": null
+          "doneOn": "2026-12-04"
         },
         {
           "id": "app-submitted",

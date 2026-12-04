@@ -261,12 +261,12 @@
       "status": "active",
       "decision": null,
       "auditionBooked": {
-        "auditionId": null,
-        "date": null,
-        "time": null,
+        "auditionId": "aud-nyc",
+        "date": "2027-02-05",
+        "time": "16:00",
         "timezone": null,
-        "format": null,
-        "location": null,
+        "format": "in_person",
+        "location": "NYC",
         "note": ""
       },
       "checklist": [

@@ -910,12 +910,12 @@
       "status": "active",
       "decision": null,
       "auditionBooked": {
-        "auditionId": null,
-        "date": null,
-        "time": null,
+        "auditionId": "aud-contemp",
+        "date": "2027-01-30",
+        "time": "08:30",
         "timezone": null,
-        "format": null,
-        "location": null,
+        "format": "in_person",
+        "location": "Boston, MA",
         "note": ""
       },
       "checklist": [

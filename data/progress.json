@@ -193,11 +193,11 @@
         {
           "id": "prescreen-submitted",
           "label": "Prescreen / artistic supplement submitted",
-          "status": "done",
+          "status": "todo",
           "owner": "both",
           "due": null,
           "note": "",
-          "doneOn": "2026-11-14"
+          "doneOn": null
         },
         {
           "id": "app-submitted",

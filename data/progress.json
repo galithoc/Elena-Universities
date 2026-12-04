@@ -68,11 +68,11 @@
         {
           "id": "prescreen-filmed",
           "label": "Prescreen / audition video filmed",
-          "status": "in_progress",
+          "status": "done",
           "owner": "elena",
           "due": null,
           "note": "",
-          "doneOn": null
+          "doneOn": "2026-12-04"
         },
         {
           "id": "prescreen-submitted",

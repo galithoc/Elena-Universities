@@ -368,12 +368,12 @@
       "status": "active",
       "decision": null,
       "auditionBooked": {
-        "auditionId": null,
-        "date": null,
-        "time": null,
+        "auditionId": "aud-campus",
+        "date": "2027-02-06",
+        "time": "09:00",
         "timezone": null,
-        "format": null,
-        "location": null,
+        "format": "in_person",
+        "location": "Purchase, NY",
         "note": ""
       },
       "checklist": [

@@ -257,7 +257,7 @@
       "notes": []
     },
     "pace": {
-      "roundChoice": null,
+      "roundChoice": "final",
       "status": "active",
       "decision": null,
       "auditionBooked": {

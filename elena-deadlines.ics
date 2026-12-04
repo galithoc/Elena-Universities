@@ -743,22 +743,22 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:suny-purchase-aud-campus@elena-universities
-DTSTAMP:20261130T000000Z
+UID:suny-purchase-audition-booked@elena-universities
+DTSTAMP:20261204T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
-SUMMARY:✈️ SUNY Purchase: On-campus audition (Westchester)
-DESCRIPTION:Purchase\, NY (Westchester)
-CATEGORIES:audition
+SUMMARY:🎫 SUNY Purchase: audition — Purchase\, NY
+DESCRIPTION:09:00
+CATEGORIES:booked_audition
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:✈️ SUNY Purchase: On-campus audition (Westchester)
+DESCRIPTION:🎫 SUNY Purchase: audition — Purchase\, NY
 TRIGGER:-P7D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:✈️ SUNY Purchase: On-campus audition (Westchester)
+DESCRIPTION:🎫 SUNY Purchase: audition — Purchase\, NY
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

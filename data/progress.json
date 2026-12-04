@@ -796,12 +796,12 @@
       "status": "active",
       "decision": null,
       "auditionBooked": {
-        "auditionId": null,
-        "date": null,
-        "time": null,
+        "auditionId": "aud-jan",
+        "date": "2027-01-23",
+        "time": "08:00",
         "timezone": null,
-        "format": null,
-        "location": null,
+        "format": "in_person",
+        "location": "Tucson, AZ",
         "note": ""
       },
       "checklist": [

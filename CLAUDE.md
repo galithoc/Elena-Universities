@@ -120,9 +120,29 @@ but no date is recorded — that gap is the reason the block exists.
 items from `meta.json`. If you add a kind, add it in both places.
 
 `booked_audition` is the one kind sourced from `progress.json` rather than a
-school file — see below. When it is set and names an `auditionId`, it REPLACES
-that published audition in both collectors, so the feed never shows the option
-and the booking as two events.
+school file — see below.
+
+Both collectors also share one rule about **what to leave out**: a dated item
+is *settled* once `progress.json` records the work it stands for, and settled
+items are dropped (`itemSettled()` in the JS, `item_settled()` in the Python —
+keep them identical):
+
+| kind | settled when |
+|------|--------------|
+| `app_deadline` | `app-submitted` is done/na |
+| `supplement_deadline` | `prescreen-submitted` is done/na, **or** an audition is booked |
+| `audition_registration` | `audition-registered` is done/na, **or** an audition is booked |
+| `audition` (a date the school advertises) | an audition is booked, **or** `audition-done` |
+| `booked_audition` | `audition-done` |
+| `aid_deadline` | `aid-docs` is done/na |
+| `scholarship_deadline` | **never** — a talent or merit award is its own application, not something sending FAFSA/CSS answers |
+| `global` | never |
+
+A booked date means she was called back and picked a slot, which is why it
+settles the school's other advertised dates, the registration deadline, and
+the prescreen that earned the callback. The school's own page still lists
+everything; this governs only what counts as still to do (Next up, the
+calendar view, the ICS feed, the attention strip).
 
 ## Skills
 

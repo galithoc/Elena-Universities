@@ -47,13 +47,13 @@
       "status": "active",
       "decision": null,
       "auditionBooked": {
-        "auditionId": null,
-        "date": null,
-        "time": null,
+        "auditionId": "aud-nyc",
+        "date": "2027-02-14",
+        "time": "12:00",
         "timezone": null,
-        "format": null,
-        "location": null,
-        "note": ""
+        "format": "in_person",
+        "location": "Miami, FL",
+        "note": "New World School of the Arts"
       },
       "checklist": [
         {

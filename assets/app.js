@@ -319,15 +319,142 @@ function nextItemFor(sid, items) {
   return items.filter(i => i.schoolId === sid && ord(i.date) >= t)[0] || null;
 }
 
+// ── homepage summary ───────────────────────────────────────────────────────
+// "Where things stand": what is finished and what is still coming, for all
+// nine schools at once, so the front page answers both without a tour of the
+// Progress and Calendar views.
+function overallStats() {
+  let done = 0, total = 0;
+  const count = list => (list || []).forEach(it => { total++; if (it.status === 'done' || it.status === 'na') done++; });
+  count(STATE.progress.global.checklist);
+  STATE.order.forEach(sid => count((STATE.progress.schools[sid] || {}).checklist));
+  return { done, total, pct: total ? Math.round(done / total * 100) : 0 };
+}
+
+function schoolRowState(sid, items) {
+  const sp = STATE.progress.schools[sid] || {};
+  const s = STATE.schools[sid] || {};
+  const by = {};
+  (sp.checklist || []).forEach(it => { by[it.id] = it.status; });
+  const appDone = by['app-submitted'] === 'done' || by['app-submitted'] === 'na';
+
+  // chooseRound() falls back to the EARLIEST round, which may be long past. A
+  // school with no round picked is not late while a later round is still open,
+  // so pick the soonest round that has not closed and only call it late when
+  // every round has.
+  const dated = (s.rounds || []).map(r => ({ r, d: fv(r.academicDeadline) }))
+    .filter(x => x.d).sort((a, b) => ord(a.d) - ord(b.d));
+  const chosen = sp.roundChoice ? (s.rounds || []).find(r => r.id === sp.roundChoice) : null;
+  let round, appDue, appLate;
+  if (chosen) {
+    round = chosen; appDue = fv(chosen.academicDeadline);
+    appLate = !appDone && !!appDue && daysUntil(appDue) < 0;
+  } else {
+    const open = dated.find(x => daysUntil(x.d) >= 0);
+    const use = open || dated[dated.length - 1];
+    round = use ? use.r : ((s.rounds || [])[0] || null);
+    appDue = use ? use.d : null;
+    appLate = !appDone && !open && !!appDue;
+  }
+
+  const bk = sp.auditionBooked || {};
+  const booked = bk.date ? bk : null;
+  // Once she has booked, the school's OTHER advertised dates are not her plan,
+  // so they must not show up as this school's next thing.
+  const next = items.find(i => i.schoolId === sid && ord(i.date) >= ord(todayISO())
+    && !(booked && i.kind === 'audition')) || null;
+
+  return {
+    sid, short: s.shortName || sid, stats: progressStats(sid),
+    round, roundChosen: !!sp.roundChoice, appDue, appDone, appLate, booked,
+    auditionRegistered: by['audition-registered'] === 'done',
+    auditionDone: by['audition-done'] === 'done',
+    next,
+  };
+}
+
+function renderSummary(items) {
+  const o = overallStats();
+  const rows = STATE.order.map(sid => schoolRowState(sid, items));
+  const appsIn = rows.filter(r => r.appDone).length;
+  const booked = rows.filter(r => r.booked).length;
+  const auditionsDone = rows.filter(r => r.auditionDone).length;
+  const next = items.find(i => ord(i.date) >= ord(todayISO()));
+
+  let h = `<div class="sec-title">Where things stand</div>
+    <div class="tiles">
+      <div class="tile"><div class="tn">${o.done}<span class="tof">/${o.total}</span></div><div class="tl">tasks done</div>
+        <div class="progress-bar"><i style="width:${o.pct}%"></i></div></div>
+      <div class="tile"><div class="tn">${appsIn}<span class="tof">/${rows.length}</span></div><div class="tl">applications in</div></div>
+      <div class="tile"><div class="tn">${booked}<span class="tof">/${rows.length}</span></div><div class="tl">auditions booked</div>
+        <div class="tsub">${auditionsDone} done</div></div>
+      <div class="tile"><div class="tn">${next ? esc(String(countdownText(next.date).n)) : '—'}</div>
+        <div class="tl">${next ? esc(countdownText(next.date).u || 'until next') : 'nothing scheduled'}</div>
+        <div class="tsub">${next ? esc(next.label.split(': ').slice(1).join(': ') || next.label) : ''}</div></div>
+    </div>`;
+
+  h += '<div class="standtable">';
+  rows.forEach(r => {
+    const app = r.appDone ? '<span class="st ok">submitted</span>'
+      : r.appLate ? `<span class="st bad">not submitted · due ${fmtDate(r.appDue)}</span>`
+      : r.appDue ? `<span class="st">due ${fmtDate(r.appDue)}</span>`
+      : '<span class="st muted">—</span>';
+    const aud = r.auditionDone ? '<span class="st ok">audition done</span>'
+      : r.booked ? `<span class="st book">🎫 ${fmtDate(r.booked.date)}${r.booked.location ? ' · ' + esc(r.booked.location) : ''}</span>`
+      : r.auditionRegistered ? '<span class="st warn">registered — no date recorded</span>'
+      : '<span class="st muted">not booked</span>';
+    h += `<a class="standrow" href="#/school/${esc(r.sid)}" style="--accent:${esc(schoolAccent(r.sid))}">
+      <div class="sr-name">${esc(r.short)}${r.round ? ` <span class="sr-round">${esc(r.round.label)}${r.roundChosen ? '' : ' (not chosen yet)'}</span>` : ''}</div>
+      <div class="sr-bar"><div class="progress-bar"><i style="width:${r.stats.pct}%"></i></div><span class="sr-n">${r.stats.done}/${r.stats.total}</span></div>
+      <div class="sr-st">${app}${aud}</div>
+      <div class="sr-next">${r.next ? `${KIND_PREFIX[r.next.kind] || ''} ${fmtDate(r.next.date)}` : ''}</div>
+    </a>`;
+  });
+  h += '</div>';
+  return h;
+}
+
+// A passed date is only worth flagging if the work behind it is still open —
+// "Chapman: Early Action due was Nov 1" is noise once the application is in.
+// Global cycle anchors (Common App opens, FAFSA opens) are openings, not
+// deadlines, and are never overdue.
+const OVERDUE_CLEARED_BY = {
+  app_deadline: 'app-submitted',
+  supplement_deadline: 'prescreen-submitted',
+  audition_registration: 'audition-registered',
+  audition: 'audition-done',
+  booked_audition: 'audition-done',
+  aid_deadline: 'aid-docs',
+  scholarship_deadline: 'aid-docs',
+};
+function overdueStillOpen(i) {
+  if (!i.schoolId || i.kind === 'global') return false;
+  const sp = STATE.progress.schools[i.schoolId] || {};
+  if ((i.kind === 'audition' || i.kind === 'audition_registration') && (sp.auditionBooked || {}).date) return false;
+  const id = OVERDUE_CLEARED_BY[i.kind];
+  if (!id) return true;
+  const it = (sp.checklist || []).find(x => x.id === id);
+  return !it || (it.status !== 'done' && it.status !== 'na');
+}
+
 function renderDashboard() {
   const items = collectDatedItems();
   const t = ord(todayISO());
   const upcoming = items.filter(i => ord(i.date) >= t);
-  const overdue = items.filter(i => ord(i.date) < t && i.fact.cycleStatus === 'confirmed_2027');
+  const overdue = items.filter(i => ord(i.date) < t && i.fact.cycleStatus === 'confirmed_2027'
+    && overdueStillOpen(i));
 
   // attention strip
   const att = [];
-  walkFactsAll((fact, sid) => { if (fact.pendingChange) att.push({ kind: 'pending', sid, fact }); });
+  const seenProposal = new Set();
+  walkFactsAll((fact, sid) => {
+    if (!fact.pendingChange) return;
+    // the same proposal is mirrored across every Fact that shares the date
+    const key = `${sid}|${fact.value}|${fact.pendingChange.proposedValue}`;
+    if (seenProposal.has(key)) return;
+    seenProposal.add(key);
+    att.push({ kind: 'pending', sid, fact });
+  });
   overdue.forEach(i => att.push({ kind: 'overdue', item: i }));
   const soon = [];
   const scanChecks = (scope, list) => (list || []).forEach(it => {
@@ -356,6 +483,8 @@ function renderDashboard() {
     });
     html += '</div>';
   }
+
+  html += renderSummary(items);
 
   html += '<div class="sec-title">Next up</div>';
   if (!upcoming.length) html += '<div class="empty">No upcoming dates yet — most 2027 dates publish Aug–Oct.</div>';

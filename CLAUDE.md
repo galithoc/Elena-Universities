@@ -89,7 +89,10 @@ refresh can ever discover it; it is family data and lives here:
 "auditionBooked": {
   "auditionId": "aud-online",        // optional: the published option it matches
   "date": "2026-12-05",              // ISO; null = nothing booked yet
-  "time": "10:30",                   // optional HH:MM, 24-hour
+  "time": "10:30",                   // optional HH:MM, 24-hour — when it starts
+  "endTime": "14:30",                // optional HH:MM; set when the audition runs
+                                     // as a block, which changes the travel day.
+                                     // Requires `time`, and must be after it.
   "timezone": "America/New_York",    // IANA — a time without one reads as school-local, not AST
   "format": "virtual",               // same enum as auditions[].format
   "location": "online",

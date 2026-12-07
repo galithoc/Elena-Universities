@@ -568,12 +568,19 @@ function factLine(label, fact, opts = {}) {
 // The appointment the family booked. Published audition dates are whatever the
 // school advertises; the real one arrives by e-mail after a prescreen clears, so
 // it lives in progress.json and nothing else can supply it.
+// "16:00", or "16:00–20:00" when the audition runs for a block — which is the
+// difference between an appointment and losing an evening, so travel needs it.
+function bookedTimeText(bk) {
+  if (!bk.time) return '';
+  return bk.endTime ? `${bk.time}\u2013${bk.endTime}` : bk.time;
+}
 function bookedFormHTML(sid, s, bk) {
   const sel = (a, b) => (a === b ? ' selected' : '');
   const id = k => `bk-${k}-${sid}`;
   let f = `<div class="bookedform">
     <label>Date<input type="date" id="${esc(id('date'))}" value="${esc(bk.date || '')}"></label>
-    <label>Time<input type="time" id="${esc(id('time'))}" value="${esc(bk.time || '')}"></label>
+    <label>Start<input type="time" id="${esc(id('time'))}" value="${esc(bk.time || '')}"></label>
+    <label>Ends<input type="time" id="${esc(id('end'))}" value="${esc(bk.endTime || '')}"></label>
     <label>Time zone<input type="text" id="${esc(id('tz'))}" placeholder="America/New_York" value="${esc(bk.timezone || '')}"></label>
     <label>Format<select id="${esc(id('fmt'))}"><option value="">—</option>`;
   ['in_person', 'virtual', 'hybrid'].forEach(v => {
@@ -648,7 +655,7 @@ function renderSchoolDetail(id) {
   if (bk.date) {
     const virt = bk.format === 'virtual' || bk.format === 'hybrid';
     h += `<div class="fact-line"><div class="lbl">When</div><div class="val tabular">${fmtDate(bk.date)}`
-      + (bk.time ? ` · ${esc(bk.time)}${bk.timezone ? ` (${esc(bk.timezone)})` : ''}` : '')
+      + (bk.time ? ` · ${esc(bookedTimeText(bk))}${bk.timezone ? ` (${esc(bk.timezone)})` : ''}` : '')
       + ` <span class="tag">${esc(bkCountdown(bk.date))}</span></div></div>`;
     if (bk.format || bk.location)
       h += `<div class="fact-line"><div class="lbl">Where</div><div class="val">`
@@ -834,29 +841,161 @@ function renderCompare() {
 }
 function valBadge(fact) { if (!fact) return '—'; const v = fv(fact); const disp = v == null ? '<span class="muted">TBD</span>' : typeof v === 'boolean' ? (v ? 'Yes' : 'No') : esc(String(v)); return disp + ' ' + factBadge(fact); }
 
-function renderTravel() {
-  const items = collectDatedItems();
-  let h = '<div class="sec-title">Travel &amp; audition clusters</div><div class="sec-sub">Every in-person audition is a flight from San Juan. Group trips where you can — and use virtual options to skip flights entirely.</div>';
-  // virtual box
-  const virtual = STATE.order.filter(sid => (STATE.schools[sid].auditions || []).some(a => a.format === 'virtual' || a.format === 'hybrid'));
-  h += '<div class="virtual-box"><h3>✈️ Skip the flight — virtual options</h3>';
-  virtual.forEach(sid => {
-    const a = (STATE.schools[sid].auditions || []).find(x => x.format === 'virtual' || x.format === 'hybrid');
-    h += `<div class="region-line" style="padding:6px 0">${schoolPill(sid)} — <span class="muted">${esc(a.notes || a.label)}</span></div>`;
-  });
-  h += '</div>';
+// ── travel ─────────────────────────────────────────────────────────────────
+// Built from the auditions Elena has actually booked (progress.json), not the
+// dates schools advertise: those are options, and several per school. Legs
+// close in time and in the same state are grouped, because that is the whole
+// question from San Juan — how few flights can cover these.
+const TRIP_GAP_DAYS = 4;
+
+function stateOf(loc) {
+  const m = /,\s*([A-Za-z]{2})\s*$/.exec(loc || '');
+  return m ? m[1].toUpperCase() : (loc || '').trim().toLowerCase();
+}
+
+// meta.regions carries hand-written local knowledge ("Purchase is Westchester,
+// ~35 min from Grand Central") that is exactly what a trip needs.
+// A region note only applies if she is actually auditioning in that region.
+// Fordham is an NYC-region school but booked Miami, and "Purchase is ~35 min
+// from Grand Central" is nonsense on a Florida trip — so a leg only pulls its
+// region's note when the booked location is in the school's own state.
+function regionNotesFor(legs) {
   const regions = STATE.meta.regions || {};
-  Object.keys(regions).forEach(rk => {
-    const r = regions[rk];
-    h += `<div class="region"><h3>${esc(r.label)}</h3><div class="note">${esc(r.note)}</div>`;
-    r.schools.forEach(sid => {
-      const s = STATE.schools[sid]; if (!s) return;
-      const auds = items.filter(i => i.schoolId === sid && i.kind === 'audition');
-      const datestr = auds.length ? auds.map(a => fmtDate(a.date)).join(', ') : 'dates TBD';
-      h += `<div class="school-line">${schoolPill(sid)} <span class="muted">— ${esc(datestr)}</span> <a class="src-link" href="#/school/${esc(sid)}">details →</a></div>`;
+  const inRegion = legs.filter(l => {
+    const home = (STATE.schools[l.sid] || {}).state;
+    return home && stateOf(l.location) === String(home).toUpperCase();
+  }).map(l => l.sid);
+  if (!inRegion.length) return [];
+  return Object.keys(regions)
+    .map(rk => regions[rk])
+    .filter(r => r.note && inRegion.some(sid => (r.schools || []).includes(sid)))
+    .map(r => r.note);
+}
+
+function travelLegs() {
+  return STATE.order.map(sid => {
+    const sp = STATE.progress.schools[sid] || {};
+    const bk = sp.auditionBooked || {};
+    if (!bk.date) return null;
+    const by = {};
+    (sp.checklist || []).forEach(it => { by[it.id] = it.status; });
+    return {
+      sid, short: (STATE.schools[sid] || {}).shortName || sid,
+      date: bk.date, time: bk.time, endTime: bk.endTime, tz: bk.timezone, note: bk.note,
+      format: bk.format, location: bk.location || '',
+      remote: bk.format === 'virtual',
+      travelBooked: by['travel-booked'] === 'done' || by['travel-booked'] === 'na',
+      done: by['audition-done'] === 'done',
+    };
+  }).filter(Boolean).sort((a, b) => ord(a.date) - ord(b.date));
+}
+
+function groupTrips(legs) {
+  const trips = [];
+  legs.forEach(l => {
+    const last = trips[trips.length - 1];
+    const prev = last && last.legs[last.legs.length - 1];
+    if (prev && stateOf(prev.location) === stateOf(l.location)
+        && ord(l.date) - ord(prev.date) <= TRIP_GAP_DAYS) last.legs.push(l);
+    else trips.push({ legs: [l] });
+  });
+  return trips;
+}
+
+function tripRange(t) {
+  const a = t.legs[0].date, b = t.legs[t.legs.length - 1].date;
+  if (a === b) return fmtDate(a);
+  const [, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = b.split('-').map(Number);
+  return m1 === m2 ? `${MON[m1 - 1]} ${d1}–${d2}, ${y2}` : `${MON[m1 - 1]} ${d1} – ${MON[m2 - 1]} ${d2}, ${y2}`;
+}
+
+function renderTravel() {
+  const legs = travelLegs();
+  const upcoming = legs.filter(l => !l.done && ord(l.date) >= ord(todayISO()));
+  const past = legs.filter(l => l.done || ord(l.date) < ord(todayISO()));
+  const trips = groupTrips(upcoming.filter(l => !l.remote));
+  const remote = upcoming.filter(l => l.remote);
+
+  let h = '<div class="sec-title">Trips to book</div>'
+    + '<div class="sec-sub">Every in-person audition is a flight from San Juan. '
+    + 'Auditions within four days of each other in the same state are grouped as one trip.</div>';
+
+  if (!trips.length) h += '<div class="empty">No in-person auditions booked yet. Add the date on a school\'s page and the trip appears here.</div>';
+
+  trips.forEach(t => {
+    const nights = ord(t.legs[t.legs.length - 1].date) - ord(t.legs[0].date);
+    const allBooked = t.legs.every(l => l.travelBooked);
+    const days = daysUntil(t.legs[0].date);
+    h += `<div class="trip ${allBooked ? 'booked' : ''}">
+      <div class="trip-h">
+        <div class="trip-when">${esc(tripRange(t))}</div>
+        <div class="trip-meta">${esc(bkCountdown(t.legs[0].date))} away${nights ? ` · ${nights + 1} days on the ground` : ''}
+          ${t.legs.length > 1 ? ` · <b>${t.legs.length} schools, one trip</b>` : ''}</div>
+      </div>`;
+    t.legs.forEach(l => {
+      h += `<div class="trip-leg" style="--accent:${esc(schoolAccent(l.sid))}">
+        <div class="tl-date">${fmtDate(l.date)}${l.time ? `<span class="tl-time">${esc(bookedTimeText(l))}${l.tz ? ` ${esc(l.tz.split('/').pop().replace(/_/g, ' '))}` : ''}</span>` : ''}</div>
+        <div class="tl-body">
+          <a class="tl-school" href="#/school/${esc(l.sid)}">${esc(l.short)} →</a>
+          <div class="tl-loc">${esc(l.location || 'location not recorded')}</div>
+          ${l.note ? `<div class="fact-note">${esc(l.note)}</div>` : ''}
+        </div>
+        <div class="tl-flag">${l.travelBooked
+          ? '<span class="st ok">travel booked</span>'
+          : `<span class="st ${days <= 30 ? 'bad' : 'warn'}">book travel</span>`}</div>
+      </div>`;
+    });
+    regionNotesFor(t.legs).forEach(n => {
+      h += `<div class="trip-note">${esc(n)}</div>`;
     });
     h += '</div>';
   });
+
+  if (remote.length) {
+    h += '<div class="sec-title">No flight needed</div><div class="virtual-box">';
+    remote.forEach(l => {
+      h += `<div class="region-line" style="padding:6px 0">${schoolPill(l.sid)} — <b>${fmtDate(l.date)}</b>${l.time ? ` ${esc(l.time)}` : ''} <span class="muted">· ${esc(l.location || 'online')}</span></div>`;
+    });
+    h += '</div>';
+  }
+
+  // in-person auditions a school still advertises, where nothing is booked yet
+  const open = [];
+  STATE.order.forEach(sid => {
+    const sp = STATE.progress.schools[sid] || {};
+    if ((sp.auditionBooked || {}).date) return;
+    const by = {};
+    (sp.checklist || []).forEach(it => { by[it.id] = it.status; });
+    if (by['audition-done'] === 'done' || by['audition-done'] === 'na') return;
+    (STATE.schools[sid].auditions || []).forEach(a => {
+      if (a.status === 'cancelled' || a.format === 'virtual') return;
+      open.push({ sid, label: a.label, date: fv(a.date), city: a.city || '' });
+    });
+  });
+  if (open.length) {
+    h += '<div class="sec-title">Not booked yet</div><div class="sec-sub">A date here is what the school advertises, not an appointment. Record the real one on the school\'s page once she has it.</div>';
+    open.forEach(o => {
+      h += `<div class="school-line">${schoolPill(o.sid)} <span class="muted">— ${esc(o.label)}${o.date ? ` · ${fmtDate(o.date)}` : ' · date TBD'}${o.city ? ` · ${esc(o.city)}` : ''}</span> <a class="src-link" href="#/school/${esc(o.sid)}">details →</a></div>`;
+    });
+  }
+
+  // A school whose audition is done but was never given a date (LMU's is
+  // video-only) would otherwise vanish from this page entirely.
+  const doneNoTrip = STATE.order.filter(sid => {
+    const sp = STATE.progress.schools[sid] || {};
+    if ((sp.auditionBooked || {}).date) return false;
+    return (sp.checklist || []).some(it => it.id === 'audition-done'
+      && (it.status === 'done' || it.status === 'na'));
+  });
+  if (past.length || doneNoTrip.length) {
+    h += '<div class="sec-title">Done</div>';
+    past.forEach(l => {
+      h += `<div class="school-line">${schoolPill(l.sid)} <span class="muted">— ${fmtDate(l.date)}${l.location ? ` · ${esc(l.location)}` : ''}</span> ${l.done ? '<span class="st ok">audition done</span>' : ''}</div>`;
+    });
+    doneNoTrip.forEach(sid => {
+      h += `<div class="school-line">${schoolPill(sid)} <span class="muted">— no date recorded, no travel</span> <span class="st ok">audition done</span></div>`;
+    });
+  }
   return h;
 }
 
@@ -891,10 +1030,11 @@ document.addEventListener('click', e => {
     const date = q('date');
     if (!date) { toast('Pick a date first'); return; }
     setAuditionBooked(sid, { auditionId: q('aud') || null, date, time: q('time') || null,
-      timezone: q('tz') || null, format: q('fmt') || null, location: q('loc') || null, note: q('note') });
+      endTime: q('end') || null, timezone: q('tz') || null, format: q('fmt') || null,
+      location: q('loc') || null, note: q('note') });
   }
   else if (a === 'clear-booked') setAuditionBooked(t.dataset.school,
-    { auditionId: null, date: null, time: null, timezone: null, format: null, location: null, note: '' });
+    { auditionId: null, date: null, time: null, endTime: null, timezone: null, format: null, location: null, note: '' });
   else if (a === 'retry-saves') retrySaves();
   else if (a === 'cal-filter') { STATE.calFilter = t.dataset.f; render(); }
   else if (a === 'copy-ics') { if (navigator.clipboard) navigator.clipboard.writeText(t.dataset.url); toast('Feed URL copied'); }

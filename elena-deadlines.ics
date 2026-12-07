@@ -216,7 +216,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:arizona-audition-booked@elena-universities
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:🎫 Arizona: audition — Tucson\, AZ
@@ -236,7 +236,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:boston-conservatory-audition-booked@elena-universities
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:🎫 Boston Conservatory: audition — Boston\, MA
@@ -256,29 +256,27 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:pace-audition-booked@elena-universities
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
-SUMMARY:🎫 Pace: audition — Downtown Manhattan campus\, New York\, NY
-DESCRIPTION:16:00 America/New_York
+SUMMARY:🎫 Pace: audition — Lower Manhattan campus\, New York\, NY
+DESCRIPTION:16:00–20:00 America/New_York
 CATEGORIES:booked_audition
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🎫 Pace: audition — Downtown Manhattan campus\, New York\, 
- NY
+DESCRIPTION:🎫 Pace: audition — Lower Manhattan campus\, New York\, NY
 TRIGGER:-P7D
 END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:🎫 Pace: audition — Downtown Manhattan campus\, New York\, 
- NY
+DESCRIPTION:🎫 Pace: audition — Lower Manhattan campus\, New York\, NY
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:suny-purchase-audition-booked@elena-universities
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:🎫 SUNY Purchase: audition — Purchase\, NY
@@ -298,7 +296,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fordham-ailey-audition-booked@elena-universities
-DTSTAMP:20261205T000000Z
+DTSTAMP:20261207T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:🎫 Fordham/Ailey: audition — Miami\, FL

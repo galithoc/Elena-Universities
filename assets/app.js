@@ -568,12 +568,19 @@ function factLine(label, fact, opts = {}) {
 // The appointment the family booked. Published audition dates are whatever the
 // school advertises; the real one arrives by e-mail after a prescreen clears, so
 // it lives in progress.json and nothing else can supply it.
+// "16:00", or "16:00–20:00" when the audition runs for a block — which is the
+// difference between an appointment and losing an evening, so travel needs it.
+function bookedTimeText(bk) {
+  if (!bk.time) return '';
+  return bk.endTime ? `${bk.time}\u2013${bk.endTime}` : bk.time;
+}
 function bookedFormHTML(sid, s, bk) {
   const sel = (a, b) => (a === b ? ' selected' : '');
   const id = k => `bk-${k}-${sid}`;
   let f = `<div class="bookedform">
     <label>Date<input type="date" id="${esc(id('date'))}" value="${esc(bk.date || '')}"></label>
-    <label>Time<input type="time" id="${esc(id('time'))}" value="${esc(bk.time || '')}"></label>
+    <label>Start<input type="time" id="${esc(id('time'))}" value="${esc(bk.time || '')}"></label>
+    <label>Ends<input type="time" id="${esc(id('end'))}" value="${esc(bk.endTime || '')}"></label>
     <label>Time zone<input type="text" id="${esc(id('tz'))}" placeholder="America/New_York" value="${esc(bk.timezone || '')}"></label>
     <label>Format<select id="${esc(id('fmt'))}"><option value="">—</option>`;
   ['in_person', 'virtual', 'hybrid'].forEach(v => {
@@ -648,7 +655,7 @@ function renderSchoolDetail(id) {
   if (bk.date) {
     const virt = bk.format === 'virtual' || bk.format === 'hybrid';
     h += `<div class="fact-line"><div class="lbl">When</div><div class="val tabular">${fmtDate(bk.date)}`
-      + (bk.time ? ` · ${esc(bk.time)}${bk.timezone ? ` (${esc(bk.timezone)})` : ''}` : '')
+      + (bk.time ? ` · ${esc(bookedTimeText(bk))}${bk.timezone ? ` (${esc(bk.timezone)})` : ''}` : '')
       + ` <span class="tag">${esc(bkCountdown(bk.date))}</span></div></div>`;
     if (bk.format || bk.location)
       h += `<div class="fact-line"><div class="lbl">Where</div><div class="val">`
@@ -874,7 +881,7 @@ function travelLegs() {
     (sp.checklist || []).forEach(it => { by[it.id] = it.status; });
     return {
       sid, short: (STATE.schools[sid] || {}).shortName || sid,
-      date: bk.date, time: bk.time, tz: bk.timezone, note: bk.note,
+      date: bk.date, time: bk.time, endTime: bk.endTime, tz: bk.timezone, note: bk.note,
       format: bk.format, location: bk.location || '',
       remote: bk.format === 'virtual',
       travelBooked: by['travel-booked'] === 'done' || by['travel-booked'] === 'na',
@@ -927,7 +934,7 @@ function renderTravel() {
       </div>`;
     t.legs.forEach(l => {
       h += `<div class="trip-leg" style="--accent:${esc(schoolAccent(l.sid))}">
-        <div class="tl-date">${fmtDate(l.date)}${l.time ? `<span class="tl-time">${esc(l.time)}${l.tz ? ` ${esc(l.tz.split('/').pop().replace(/_/g, ' '))}` : ''}</span>` : ''}</div>
+        <div class="tl-date">${fmtDate(l.date)}${l.time ? `<span class="tl-time">${esc(bookedTimeText(l))}${l.tz ? ` ${esc(l.tz.split('/').pop().replace(/_/g, ' '))}` : ''}</span>` : ''}</div>
         <div class="tl-body">
           <a class="tl-school" href="#/school/${esc(l.sid)}">${esc(l.short)} →</a>
           <div class="tl-loc">${esc(l.location || 'location not recorded')}</div>
@@ -1023,10 +1030,11 @@ document.addEventListener('click', e => {
     const date = q('date');
     if (!date) { toast('Pick a date first'); return; }
     setAuditionBooked(sid, { auditionId: q('aud') || null, date, time: q('time') || null,
-      timezone: q('tz') || null, format: q('fmt') || null, location: q('loc') || null, note: q('note') });
+      endTime: q('end') || null, timezone: q('tz') || null, format: q('fmt') || null,
+      location: q('loc') || null, note: q('note') });
   }
   else if (a === 'clear-booked') setAuditionBooked(t.dataset.school,
-    { auditionId: null, date: null, time: null, timezone: null, format: null, location: null, note: '' });
+    { auditionId: null, date: null, time: null, endTime: null, timezone: null, format: null, location: null, note: '' });
   else if (a === 'retry-saves') retrySaves();
   else if (a === 'cal-filter') { STATE.calFilter = t.dataset.f; render(); }
   else if (a === 'copy-ics') { if (navigator.clipboard) navigator.clipboard.writeText(t.dataset.url); toast('Feed URL copied'); }

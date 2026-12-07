@@ -30,7 +30,7 @@ CHECK_STATUS = {"todo", "in_progress", "done", "blocked", "na"}
 CHECK_OWNER = {"elena", "parents", "both"}
 SCHOOL_STATUS = {"active", "applied", "admitted", "denied", "waitlisted", "withdrawn"}
 CHANGELOG_TYPES = {"confirmed", "changed", "new", "proposed", "resolved", "added_school", "note"}
-BOOKED_KEYS = {"auditionId", "date", "time", "timezone", "format", "location", "note"}
+BOOKED_KEYS = {"auditionId", "date", "time", "endTime", "timezone", "format", "location", "note"}
 DATE_KEYS = {"academicDeadline", "artsSupplementDeadline", "decisionRelease", "deadline",
              "date", "registrationOpens", "registrationDeadline", "priorityDeadline"}
 FACT_KEYS = {"value", "sourceUrl", "lastVerified", "cycleStatus"}
@@ -221,12 +221,20 @@ def check_booked(ctx, booked, audition_ids):
     d = booked.get("date")
     if d is not None and parse_iso(d) is None:
         err(f"{ctx}: auditionBooked.date {d!r} is not YYYY-MM-DD")
-    t = booked.get("time")
-    if t is not None:
+    times = {}
+    for key in ("time", "endTime"):
+        v = booked.get(key)
+        if v is None:
+            continue
         try:
-            datetime.strptime(t, "%H:%M")
+            times[key] = datetime.strptime(v, "%H:%M")
         except (ValueError, TypeError):
-            err(f"{ctx}: auditionBooked.time {t!r} is not HH:MM (24-hour)")
+            err(f"{ctx}: auditionBooked.{key} {v!r} is not HH:MM (24-hour)")
+    t = booked.get("time")
+    if booked.get("endTime") and not t:
+        err(f"{ctx}: auditionBooked.endTime is set but time is null")
+    if "time" in times and "endTime" in times and times["endTime"] <= times["time"]:
+        err(f"{ctx}: auditionBooked.endTime {booked['endTime']!r} is not after time {t!r}")
     fmt = booked.get("format")
     if fmt is not None and fmt not in AUD_FORMATS:
         err(f"{ctx}: auditionBooked.format {fmt!r} not in {sorted(AUD_FORMATS)}")

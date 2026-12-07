@@ -192,6 +192,8 @@ def collect_items(meta, schools, progress):
         if booked_dt and not item_settled(sp, "booked_audition"):
             where = booked.get("location") or ""
             when = booked.get("time") or ""
+            if when and booked.get("endTime"):
+                when = f'{when}\u2013{booked["endTime"]}'  
             tz = booked.get("timezone") or ""
             detail = " ".join(x for x in (when, tz) if x)
             items.append({"uid": f"{sid}-audition-booked@elena-universities",

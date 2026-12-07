@@ -10,7 +10,8 @@ committed file in CI.
 collect_items() MUST stay in sync with assets/app.js collectDatedItems() —
 same 'kinds' (see CLAUDE.md): app_deadline, supplement_deadline,
 audition_registration, audition, booked_audition, scholarship_deadline,
-aid_deadline, global.
+aid_deadline, global — and the same item_settled()/itemSettled() rule for
+which of them have been answered by data/progress.json and so drop out.
 
 Usage:
   python3 scripts/build_ics.py           # write elena-deadlines.ics
@@ -73,12 +74,51 @@ def choose_round(school, sp):
     return rounds[0] if rounds else None
 
 
+# Mirror of assets/app.js itemSettled(): what each dated item is FOR. Once that
+# work is recorded done the date is settled and drops out of the feed, so the
+# calendar stops carrying deadlines already met and audition dates she is not
+# taking. MUST stay in step with the JS (see CLAUDE.md).
+SETTLED_BY = {
+    "app_deadline": "app-submitted",
+    "supplement_deadline": "prescreen-submitted",
+    "audition_registration": "audition-registered",
+    "booked_audition": "audition-done",
+    "aid_deadline": "aid-docs",
+    # NOT scholarship_deadline: a talent or merit award is its own
+    # application, not something sending FAFSA/CSS answers, so those dates
+    # always stay visible.
+}
+AUDITION_KINDS = ("audition", "audition_registration", "booked_audition")
+
+
+def item_settled(sp, kind):
+    if kind == "global":
+        return False
+
+    def done(item_id):
+        it = next((x for x in sp.get("checklist", []) if x.get("id") == item_id), None)
+        return bool(it) and it.get("status") in ("done", "na")
+
+    if done("audition-done") and kind in AUDITION_KINDS:
+        return True
+    # A booked date means she was called back and picked a slot: the school's
+    # other advertised dates are not her plan, registering is behind her, and
+    # the prescreen that earned the callback is self-evidently in.
+    if (sp.get("auditionBooked") or {}).get("date") and kind in (
+            "audition", "audition_registration", "supplement_deadline"):
+        return True
+    key = SETTLED_BY.get(kind)
+    return done(key) if key else False
+
+
 def collect_items(meta, schools, progress):
     """Return a flat list of dated calendar items across all schools + globals."""
     items = []
     prog_schools = (progress or {}).get("schools", {})
 
     def add(school_id, item_id, kind, dt, fact, label, extra=""):
+        if item_settled(prog_schools.get(school_id, {}), kind):
+            return
         items.append({
             "uid": f"{school_id}-{item_id}@elena-universities",
             "dt": dt, "kind": kind, "cycleStatus": fact.get("cycleStatus"),
@@ -134,17 +174,10 @@ def collect_items(meta, schools, progress):
         # no source Fact to carry a cycleStatus.
         booked = sp.get("auditionBooked") or {}
         booked_dt = parse_iso(booked.get("date"))
-        booked_for = booked.get("auditionId") if booked_dt else None
 
         # auditions (+ their registration deadlines)
         for a in school.get("auditions", []):
             if a.get("status") == "cancelled":
-                continue
-            if booked_for and a["id"] == booked_for:
-                gotr = fv(a.get("registrationDeadline"))
-                if gotr:
-                    add(sid, f"{a['id']}-reg", "audition_registration", gotr[0], gotr[1],
-                        f"{short}: register for {a.get('label','audition')}")
                 continue
             got = fv(a.get("date"))
             if got:
@@ -156,7 +189,7 @@ def collect_items(meta, schools, progress):
                 add(sid, f"{a['id']}-reg", "audition_registration", gotr[0], gotr[1],
                     f"{short}: register for {a.get('label','audition')}")
 
-        if booked_dt:
+        if booked_dt and not item_settled(sp, "booked_audition"):
             where = booked.get("location") or ""
             when = booked.get("time") or ""
             tz = booked.get("timezone") or ""

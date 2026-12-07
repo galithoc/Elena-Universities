@@ -79,10 +79,44 @@ function chooseRound(school) {
   if (dated.length) return dated.sort((a, b) => ord(a.d) - ord(b.d))[0].r;
   return rounds[0] || null;
 }
+// What each dated item is FOR. Once that work is recorded as done the date is
+// settled and the app stops surfacing it: a prescreen deadline after the
+// prescreen is in, a school's advertised audition dates after she has booked
+// one of her own. The school page still lists everything — this only governs
+// what counts as something still to do.
+const SETTLED_BY = {
+  app_deadline: 'app-submitted',
+  supplement_deadline: 'prescreen-submitted',
+  audition_registration: 'audition-registered',
+  booked_audition: 'audition-done',
+  aid_deadline: 'aid-docs',
+  // NOT scholarship_deadline: a talent or merit award is its own
+  // application, not something sending FAFSA/CSS answers, so those dates
+  // always stay visible.
+};
+function itemSettled(schoolId, kind) {
+  if (!schoolId || kind === 'global') return false;
+  const sp = STATE.progress.schools[schoolId] || {};
+  const done = id => {
+    const it = (sp.checklist || []).find(x => x.id === id);
+    return !!it && (it.status === 'done' || it.status === 'na');
+  };
+  const AUD = ['audition', 'audition_registration', 'booked_audition'];
+  if (done('audition-done') && AUD.includes(kind)) return true;
+  // A booked date means she was called back and picked a slot: the school's
+  // other advertised dates are not her plan, registering is behind her, and
+  // the prescreen that got her the callback is self-evidently in.
+  if ((sp.auditionBooked || {}).date
+      && ['audition', 'audition_registration', 'supplement_deadline'].includes(kind)) return true;
+  const id = SETTLED_BY[kind];
+  return id ? done(id) : false;
+}
+
 function collectDatedItems() {
   const items = [];
   const push = (schoolId, id, kind, fact, label, city) => {
     const v = fv(fact); if (!v) return;
+    if (itemSettled(schoolId, kind)) return;
     items.push({ schoolId, id, kind, date: v.slice(0, 10), fact, label, city: city || '' });
   };
   const cyc = STATE.meta.cycle || {};
@@ -103,16 +137,13 @@ function collectDatedItems() {
     else if (rnd && fv(rnd.artsSupplementDeadline)) push(sid, `round-${rnd.id}-supp`, 'supplement_deadline', rnd.artsSupplementDeadline, `${short}: artistic supplement due`);
     // the audition she actually booked supersedes the published option it points
     // at: schools list several and the school file keeps only the soonest.
-    const bsp = STATE.progress.schools[sid] || {};
-    const bk = bsp.auditionBooked || {};
-    const bkFor = bk.date ? bk.auditionId : null;
+    const bk = (STATE.progress.schools[sid] || {}).auditionBooked || {};
     (s.auditions || []).forEach(a => {
       if (a.status === 'cancelled') return;
-      if (!(bkFor && a.id === bkFor))
-        push(sid, a.id, 'audition', a.date, `${short}: ${a.label}`, a.city);
+      push(sid, a.id, 'audition', a.date, `${short}: ${a.label}`, a.city);
       push(sid, `${a.id}-reg`, 'audition_registration', a.registrationDeadline, `${short}: register for ${a.label}`);
     });
-    if (bk.date) items.push({
+    if (bk.date && !itemSettled(sid, 'booked_audition')) items.push({
       schoolId: sid, id: 'audition-booked', kind: 'booked_audition',
       date: bk.date.slice(0, 10), fact: { cycleStatus: 'confirmed_2027' },
       label: `${short}: audition${bk.location ? ` — ${bk.location}` : ''}`,
@@ -361,8 +392,7 @@ function schoolRowState(sid, items) {
   const booked = bk.date ? bk : null;
   // Once she has booked, the school's OTHER advertised dates are not her plan,
   // so they must not show up as this school's next thing.
-  const next = items.find(i => i.schoolId === sid && ord(i.date) >= ord(todayISO())
-    && !(booked && i.kind === 'audition')) || null;
+  const next = items.find(i => i.schoolId === sid && ord(i.date) >= ord(todayISO())) || null;
 
   return {
     sid, short: s.shortName || sid, stats: progressStats(sid),
@@ -418,23 +448,11 @@ function renderSummary(items) {
 // "Chapman: Early Action due was Nov 1" is noise once the application is in.
 // Global cycle anchors (Common App opens, FAFSA opens) are openings, not
 // deadlines, and are never overdue.
-const OVERDUE_CLEARED_BY = {
-  app_deadline: 'app-submitted',
-  supplement_deadline: 'prescreen-submitted',
-  audition_registration: 'audition-registered',
-  audition: 'audition-done',
-  booked_audition: 'audition-done',
-  aid_deadline: 'aid-docs',
-  scholarship_deadline: 'aid-docs',
-};
 function overdueStillOpen(i) {
-  if (!i.schoolId || i.kind === 'global') return false;
-  const sp = STATE.progress.schools[i.schoolId] || {};
-  if ((i.kind === 'audition' || i.kind === 'audition_registration') && (sp.auditionBooked || {}).date) return false;
-  const id = OVERDUE_CLEARED_BY[i.kind];
-  if (!id) return true;
-  const it = (sp.checklist || []).find(x => x.id === id);
-  return !it || (it.status !== 'done' && it.status !== 'na');
+  // collectDatedItems() has already dropped everything that is settled, so a
+  // past date that survived is genuinely open. Cycle anchors (Common App
+  // opens, FAFSA opens) are openings, not deadlines, and are never overdue.
+  return !!i.schoolId && i.kind !== 'global';
 }
 
 function renderDashboard() {

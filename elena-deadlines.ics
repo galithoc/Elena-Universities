@@ -28,26 +28,6 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:arizona-aud-fall-oncampus@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20260926
-DTEND;VALUE=DATE:20260927
-SUMMARY:✈️ Arizona: In-person — Fall on-campus audition (Tucson)
-DESCRIPTION:Tucson\, AZ
-CATEGORIES:audition
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Arizona: In-person — Fall on-campus audition (Tucson)
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Arizona: In-person — Fall on-campus audition (Tucson)
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:global-fafsaOpens@elena-universities
 DTSTAMP:20261130T000000Z
 DTSTART;VALUE=DATE:20261001
@@ -63,69 +43,6 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:📅 FAFSA opens (2027-28)
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:arizona-aud-ajds-reg@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261002
-DTEND;VALUE=DATE:20261003
-SUMMARY:⏰ Arizona: register for In-person — Arizona Jazz Dance Showcase
-  (Tucson)
-CATEGORIES:audition_registration
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Arizona: register for In-person — Arizona Jazz Dance Show
- case (Tucson)
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Arizona: register for In-person — Arizona Jazz Dance Show
- case (Tucson)
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:arizona-aud-ajds@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261009
-DTEND;VALUE=DATE:20261010
-SUMMARY:✈️ Arizona: In-person — Arizona Jazz Dance Showcase (Tucson)
-DESCRIPTION:Tucson\, AZ
-CATEGORIES:audition
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Arizona: In-person — Arizona Jazz Dance Showcase (Tucs
- on)
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Arizona: In-person — Arizona Jazz Dance Showcase (Tucs
- on)
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:arizona-round-ea-app@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:⏰ Arizona: Early Action (university) due
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Arizona: Early Action (university) due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Arizona: Early Action (university) due
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
@@ -193,47 +110,6 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:boston-conservatory-round-ea-app@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:⏰ Boston Conservatory: Early Action due [unconfirmed — last yea
- r's date]
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Boston Conservatory: Early Action due [unconfirmed — last
-  year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Boston Conservatory: Early Action due [unconfirmed — last
-  year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:chapman-round-ea-app@elena-universities
-DTSTAMP:20261123T000000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:⏰ Chapman: Early Action (non-binding) due
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Chapman: Early Action (non-binding) due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Chapman: Early Action (non-binding) due
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:chapman-sch-academic@elena-universities
 DTSTAMP:20260710T000000Z
 DTSTART;VALUE=DATE:20261101
@@ -252,65 +128,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:💰 Chapman: Academic merit scholarship deadline [unconfirmed 
  — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fordham-ailey-round-priority-app@elena-universities
-DTSTAMP:20260817T000000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:⏰ Fordham/Ailey: Early Action / Priority Performance due
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Fordham/Ailey: Early Action / Priority Performance due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Fordham/Ailey: Early Action / Priority Performance due
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fordham-ailey-supplement@elena-universities
-DTSTAMP:20260817T000000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:🎬 Fordham/Ailey: prescreen / artistic supplement due
-CATEGORIES:supplement_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Fordham/Ailey: prescreen / artistic supplement due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Fordham/Ailey: prescreen / artistic supplement due
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:loyola-marymount-round-ed-app@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261101
-DTEND;VALUE=DATE:20261102
-SUMMARY:⏰ LMU: Early Decision I due [unconfirmed — last year's date]
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ LMU: Early Decision I due [unconfirmed — last year's date
- ]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ LMU: Early Decision I due [unconfirmed — last year's date
- ]
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
@@ -334,150 +151,6 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:chapman-supplement@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261106
-DTEND;VALUE=DATE:20261107
-SUMMARY:🎬 Chapman: prescreen / artistic supplement due [unconfirmed — 
- last year's date]
-CATEGORIES:supplement_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Chapman: prescreen / artistic supplement due [unconfirmed 
- — last year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Chapman: prescreen / artistic supplement due [unconfirmed 
- — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:boston-conservatory-aud-commercial@elena-universities
-DTSTAMP:20261123T000000Z
-DTSTART;VALUE=DATE:20261114
-DTEND;VALUE=DATE:20261115
-SUMMARY:✈️ Boston Conservatory: Live audition — Commercial Dance [unc
- onfirmed — last year's date]
-DESCRIPTION:Boston\, MA (+ tour: Atlanta\, Chicago\, New York\, Los Angeles
- )
-CATEGORIES:audition
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Boston Conservatory: Live audition — Commercial Dance 
- [unconfirmed — last year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Boston Conservatory: Live audition — Commercial Dance 
- [unconfirmed — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:chapman-aid-priority@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261115
-DTEND;VALUE=DATE:20261116
-SUMMARY:💰 Chapman: FAFSA/CSS priority
-CATEGORIES:aid_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Chapman: FAFSA/CSS priority
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Chapman: FAFSA/CSS priority
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pace-aid-priority@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261115
-DTEND;VALUE=DATE:20261116
-SUMMARY:💰 Pace: FAFSA/CSS priority
-CATEGORIES:aid_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Pace: FAFSA/CSS priority
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Pace: FAFSA/CSS priority
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:boston-conservatory-supplement@elena-universities
-DTSTAMP:20260817T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:🎬 Boston Conservatory: prescreen / artistic supplement due [unco
- nfirmed — last year's date]
-CATEGORIES:supplement_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Boston Conservatory: prescreen / artistic supplement due [
- unconfirmed — last year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Boston Conservatory: prescreen / artistic supplement due [
- unconfirmed — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pace-round-final-app@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:⏰ Pace: Final application deadline due
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Pace: Final application deadline due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ Pace: Final application deadline due
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:usc-kaufman-round-dec1-app@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:⏰ USC Kaufman: Application + Portfolio deadline due
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ USC Kaufman: Application + Portfolio deadline due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ USC Kaufman: Application + Portfolio deadline due
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:usc-kaufman-sch-merit@elena-universities
 DTSTAMP:20260811T000000Z
 DTSTART;VALUE=DATE:20261201
@@ -496,90 +169,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:💰 USC Kaufman: USC merit scholarships deadline [unconfirmed 
  — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:usc-kaufman-supplement@elena-universities
-DTSTAMP:20260811T000000Z
-DTSTART;VALUE=DATE:20261201
-DTEND;VALUE=DATE:20261202
-SUMMARY:🎬 USC Kaufman: prescreen / artistic supplement due [unconfirmed 
- — last year's date]
-CATEGORIES:supplement_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 USC Kaufman: prescreen / artistic supplement due [unconfir
- med — last year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 USC Kaufman: prescreen / artistic supplement due [unconfir
- med — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:boston-conservatory-aud-online@elena-universities
-DTSTAMP:20261123T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:✈️ Boston Conservatory: Live online (virtual) audition [unconfi
- rmed — last year's date]
-DESCRIPTION:Remote
-CATEGORIES:audition
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Boston Conservatory: Live online (virtual) audition [unc
- onfirmed — last year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:✈️ Boston Conservatory: Live online (virtual) audition [unc
- onfirmed — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:chapman-audition-booked@elena-universities
-DTSTAMP:20261205T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:🎫 Chapman: audition — Orange\, CA
-DESCRIPTION:08:30 America/Los_Angeles
-CATEGORIES:booked_audition
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎫 Chapman: audition — Orange\, CA
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎫 Chapman: audition — Orange\, CA
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:pace-supplement@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270103
-DTEND;VALUE=DATE:20270104
-SUMMARY:🎬 Pace: prescreen / artistic supplement due
-CATEGORIES:supplement_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Pace: prescreen / artistic supplement due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Pace: prescreen / artistic supplement due
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
@@ -666,63 +255,6 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:loyola-marymount-aid-priority@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:💰 LMU: FAFSA/CSS priority
-CATEGORIES:aid_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 LMU: FAFSA/CSS priority
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 LMU: FAFSA/CSS priority
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:suny-purchase-round-priority-app@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270201
-DTEND;VALUE=DATE:20270202
-SUMMARY:⏰ SUNY Purchase: Priority / rolling (audition-paced) due
-CATEGORIES:app_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ SUNY Purchase: Priority / rolling (audition-paced) due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:⏰ SUNY Purchase: Priority / rolling (audition-paced) due
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:usc-kaufman-aid-priority@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270203
-DTEND;VALUE=DATE:20270204
-SUMMARY:💰 USC Kaufman: FAFSA/CSS priority
-CATEGORIES:aid_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 USC Kaufman: FAFSA/CSS priority
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 USC Kaufman: FAFSA/CSS priority
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:pace-audition-booked@elena-universities
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270205
@@ -765,25 +297,6 @@ TRIGGER:-P1D
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:suny-purchase-round-priority-supp@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270208
-DTEND;VALUE=DATE:20270209
-SUMMARY:🎬 SUNY Purchase: artistic supplement due
-CATEGORIES:supplement_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 SUNY Purchase: artistic supplement due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 SUNY Purchase: artistic supplement due
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:fordham-ailey-audition-booked@elena-universities
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20270214
@@ -800,28 +313,6 @@ END:VALARM
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎫 Fordham/Ailey: audition — Miami\, FL
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:boston-conservatory-aid-priority@elena-universities
-DTSTAMP:20260811T000000Z
-DTSTART;VALUE=DATE:20270301
-DTEND;VALUE=DATE:20270302
-SUMMARY:💰 Boston Conservatory: FAFSA/CSS priority [unconfirmed — last 
- year's date]
-CATEGORIES:aid_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Boston Conservatory: FAFSA/CSS priority [unconfirmed — l
- ast year's date]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Boston Conservatory: FAFSA/CSS priority [unconfirmed — l
- ast year's date]
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
@@ -844,46 +335,6 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:💰 Boston Conservatory: Conservatory Scholarship (talent) dea
  dline [unconfirmed — last year's date]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:arizona-aid-priority@elena-universities
-DTSTAMP:20260710T000000Z
-DTSTART;VALUE=DATE:20270401
-DTEND;VALUE=DATE:20270402
-SUMMARY:💰 Arizona: FAFSA/CSS priority [unconfirmed — last year's date]
-CATEGORIES:aid_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Arizona: FAFSA/CSS priority [unconfirmed — last year's d
- ate]
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:💰 Arizona: FAFSA/CSS priority [unconfirmed — last year's d
- ate]
-TRIGGER:-P1D
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:arizona-supplement@elena-universities
-DTSTAMP:20261130T000000Z
-DTSTART;VALUE=DATE:20270401
-DTEND;VALUE=DATE:20270402
-SUMMARY:🎬 Arizona: prescreen / artistic supplement due
-CATEGORIES:supplement_deadline
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Arizona: prescreen / artistic supplement due
-TRIGGER:-P7D
-END:VALARM
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎬 Arizona: prescreen / artistic supplement due
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT

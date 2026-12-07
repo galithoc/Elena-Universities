@@ -566,6 +566,65 @@
       "text": "Weekly refresh: re-verified sources across all 9 schools. Arizona, Chapman, LMU, NYU Tisch, SUNY Purchase, and USC Kaufman's previously confirmed deadlines, fees, video specs, and audition dates all reconfirmed unchanged this pass (lastVerified bumped). Fordham's general fordham.edu pages remain bot-blocked (CAS login gateway).",
       "refs": [],
       "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261207-1",
+      "date": "2026-12-07",
+      "school": "pace",
+      "type": "proposed",
+      "text": "Dec 7 — Pace's Key Dates page still reads Jan 4, 2027 for the Sands pre-screen deadline, now the FIFTH consecutive weekly refresh to see this (also reconfirmed via sands/admissions and the Dyson/School of Performing Arts page). pendingChange left in place for a human to accept; stored value remains Jan 3, 2027 pending that decision.",
+      "refs": [
+        "rounds[ed].artsSupplementDeadline",
+        "rounds[final].artsSupplementDeadline",
+        "rounds[ea].artsSupplementDeadline",
+        "artisticSupplement.deadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261207-2",
+      "date": "2026-12-07",
+      "school": "fordham-ailey",
+      "type": "note",
+      "text": "Dec 7 — Ailey/Fordham's apply page still reads \"Applications have closed\" for first-year with no Nov 6/Nov 8 split dates restored; the pendingChange on both deadlines remains unresolved for a fourth week running.",
+      "refs": [
+        "rounds[priority].academicDeadline",
+        "rounds[priority].artsSupplementDeadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261207-3",
+      "date": "2026-12-07",
+      "school": "loyola-marymount",
+      "type": "note",
+      "text": "Dec 7 — A fetch of LMU's first-year-applicants deadlines page returned \"ED II: January 15 deadline\" (conflicting with the stored Jan 8, 2027 value) and did not restate a Regular Decision deadline at all; immediate re-fetches of the same URL returned 404 and could not reconfirm either reading. Values left unchanged (cycleStatus is carried_from_2026, not confirmed_2027, but the signal is too inconsistent to act on) — flagged on both facts for a human browser spot-check.",
+      "refs": [
+        "rounds[ed2].academicDeadline",
+        "rounds[rd].academicDeadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261207-4",
+      "date": "2026-12-07",
+      "school": "boston-conservatory",
+      "type": "note",
+      "text": "Dec 7 — Boston Conservatory's financial-aid page still doesn't restate the March 1 FAFSA-priority sentence found in older sessions. Left the Mar 1, 2027 priority date and scholarship deadline unchanged (not contradicted, just not restated) — continues to need a closer manual look.",
+      "refs": [
+        "financialAid.priorityDeadline",
+        "scholarships[sch-conservatory].deadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261207-5",
+      "date": "2026-12-07",
+      "school": null,
+      "type": "note",
+      "text": "Weekly refresh: re-verified sources across all 9 schools. Arizona, Boston Conservatory, Chapman, SUNY Purchase, NYU Tisch, and USC Kaufman's previously confirmed deadlines, fees, video specs, and audition dates all reconfirmed unchanged this pass (lastVerified bumped). USC Kaufman's Feb 3, 2027 financial-aid priority deadline was independently reconfirmed via admission.usc.edu. Fordham's general fordham.edu pages remain bot-blocked (CAS login gateway).",
+      "refs": [],
+      "by": "weekly-refresh"
     }
   ]
 }

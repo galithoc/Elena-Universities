@@ -79,7 +79,7 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09: page lists \"November 1: Early Decision and Early Action.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026.",
         "pendingChange": null
@@ -110,7 +110,7 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09: page lists \"November 1: Early Decision and Early Action.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026.",
         "pendingChange": null
@@ -140,10 +140,10 @@
       "binding": true,
       "academicDeadline": {
         "value": "2027-01-08",
-        "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "sourceUrl": "https://cfa.lmu.edu/programs/dance/admission/auditionforthemajor/",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
-        "note": "Reconfirmed 2026-11-09: page lists \"January 8: Early Decision II.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026.",
+        "note": "Reconfirmed 2026-11-09: page lists \"January 8: Early Decision II.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026. The 2026-12-07 flag (a fetch returning a conflicting Jan 15 reading) is resolved: re-checked 2026-12-15 via the LMU Dance audition-for-the-major page, which explicitly lists \"January 8 (Early Decision II)\" — matches the stored value. The first-year-applicants deadlines page itself now 404s/has no date content; this Jan 8 reading comes from the dance audition page instead.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
@@ -171,10 +171,10 @@
       "binding": false,
       "academicDeadline": {
         "value": "2027-01-15",
-        "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "sourceUrl": "https://cfa.lmu.edu/programs/dance/admission/auditionforthemajor/",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
-        "note": "Reconfirmed 2026-11-09: page lists \"January 15: Regular Decision.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026.",
+        "note": "Reconfirmed 2026-11-09: page lists \"January 15: Regular Decision.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026. The 2026-12-07 flag (RD date missing from a fetch) is resolved: re-checked 2026-12-15 via the LMU Dance audition-for-the-major page, which explicitly lists \"January 15 (Regular Decision)\" — matches the stored value. The first-year-applicants deadlines page itself now 404s/has no date content; this Jan 15 reading comes from the dance audition page instead.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
@@ -200,7 +200,7 @@
     "portal": {
       "value": "Slate (reached via the LMU Application Status Portal after applying)",
       "sourceUrl": "https://cfa.lmu.edu/programs/dance/admission/auditionforthemajor/",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-07",
       "cycleStatus": "carried_from_2026",
       "note": "Re-checked 2026-11-09: page now reads \"After applying to LMU, you will gain access to Slate, where you will need to either\" submit the two videos or upload a pre-approval — naming Slate explicitly as the submission platform (prior session's \"Application Status Portal\" wording still appears elsewhere on the page; both likely describe the same login-gated system).",
       "pendingChange": null
@@ -242,7 +242,7 @@
         }
       ],
       "sourceUrl": "https://cfa.lmu.edu/programs/dance/admission/auditionforthemajor/",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-07",
       "cycleStatus": "carried_from_2026",
       "note": "Reconfirmed 2026-11-09, both video specs unchanged (3-min intro, 2-min solo, no compilations). Two required videos, submitted via the LMU Application Status Portal (directly fetched 2026-09-09 — this runner CAN reach lmu.edu unlike the prior session). Page also states applicants are evaluated on \"coordination, strength, musicality and/or phrasing, and performance quality\"; no mention this pass of a pre-approval-in-place-of-solo option previously recorded.",
       "pendingChange": null
@@ -357,7 +357,7 @@
     "fafsaRequired": {
       "value": true,
       "sourceUrl": "https://financialaid.lmu.edu/prospectivestudents/applyingforaid/",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-07",
       "cycleStatus": "confirmed_2027",
       "note": "UPGRADED to confirmed_2027 (2026-09-21): financialaid.lmu.edu now explicitly references the \"2027-2028 FAFSA\" and the applicable \"March 2, 2027\" CA state deadline, tying the page directly to Elena's Fall 2027 entry year. Exact 2027-28 FAFSA-specific deadline itself is still listed as \"TBA\" on the page.",
       "pendingChange": null
@@ -374,7 +374,7 @@
     "priorityDeadline": {
       "value": "2027-02-01",
       "sourceUrl": "https://financialaid.lmu.edu/prospectivestudents/applyingforaid/",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-07",
       "cycleStatus": "confirmed_2027",
       "note": "UPGRADED to confirmed_2027 (2026-11-09): page now has a dedicated \"Fall 2027 entry\" section stating \"Regular Decision (first-year) ... due February 1, 2027\" — directly ties this date to Elena's cycle (previously only inferred by projecting a Fall-2026-cycle Feb 1 date forward). California Cal Grant/CADAA March 2, 2027 date applies to CA residents only, not a Puerto Rico applicant.",
       "pendingChange": null

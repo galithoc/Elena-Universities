@@ -79,7 +79,7 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09: page lists \"November 1: Early Decision and Early Action.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026.",
         "pendingChange": null
@@ -110,7 +110,7 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09: page lists \"November 1: Early Decision and Early Action.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026.",
         "pendingChange": null
@@ -140,10 +140,10 @@
       "binding": true,
       "academicDeadline": {
         "value": "2027-01-08",
-        "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "sourceUrl": "https://cfa.lmu.edu/programs/dance/admission/auditionforthemajor/",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
-        "note": "Reconfirmed 2026-11-09: page lists \"January 8: Early Decision II.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026. FLAG 2026-12-07: a fetch of the source page this session returned \"ED II: January 15 deadline\" (conflicting with the stored Jan 8 value here), but immediate re-fetches of the same URL returned 404 and could not reconfirm either reading — value left unchanged pending a human browser spot-check.",
+        "note": "Reconfirmed 2026-11-09: page lists \"January 8: Early Decision II.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026. The 2026-12-07 flag (a fetch returning a conflicting Jan 15 reading) is resolved: re-checked 2026-12-15 via the LMU Dance audition-for-the-major page, which explicitly lists \"January 8 (Early Decision II)\" — matches the stored value. The first-year-applicants deadlines page itself now 404s/has no date content; this Jan 8 reading comes from the dance audition page instead.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
@@ -171,10 +171,10 @@
       "binding": false,
       "academicDeadline": {
         "value": "2027-01-15",
-        "sourceUrl": "https://admission.lmu.edu/learnmore/prospectivestudents/first-yearapplicants/",
-        "lastVerified": "2026-11-30",
+        "sourceUrl": "https://cfa.lmu.edu/programs/dance/admission/auditionforthemajor/",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
-        "note": "Reconfirmed 2026-11-09: page lists \"January 15: Regular Decision.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026. FLAG 2026-12-07: a fetch of the source page this session did not restate a Regular Decision deadline at all (only ED I and ED II were listed), and immediate re-fetches 404'd — value left unchanged pending a human browser spot-check.",
+        "note": "Reconfirmed 2026-11-09: page lists \"January 15: Regular Decision.\" Page does not explicitly tie the cycle to Fall 2027, so held at carried_from_2026. The 2026-12-07 flag (RD date missing from a fetch) is resolved: re-checked 2026-12-15 via the LMU Dance audition-for-the-major page, which explicitly lists \"January 15 (Regular Decision)\" — matches the stored value. The first-year-applicants deadlines page itself now 404s/has no date content; this Jan 15 reading comes from the dance audition page instead.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {

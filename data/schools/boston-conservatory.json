@@ -56,7 +56,7 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09: \"Your application and pre-screen materials (if applicable) must be completed by this date\" = Nov 1. Supporting documents (transcripts, recs, online interview) due separately by Dec 1.",
         "pendingChange": null
@@ -64,7 +64,7 @@
       "artsSupplementDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Pre-screen (if required) due with the application, Nov 1. Reconfirmed 2026-11-09.",
         "pendingChange": null
@@ -72,7 +72,7 @@
       "decisionRelease": {
         "value": "2027-01-31",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Deadlines page: \"Notification of Early Action admissions and scholarship decisions are issued\" Jan 31.",
         "pendingChange": null
@@ -87,7 +87,7 @@
       "academicDeadline": {
         "value": "2026-12-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09: \"Your application and pre-screen materials (if applicable) must be submitted by this date\" = Dec 1 (pre-screen materials recommended by Nov 1). Supporting documents due separately by Jan 15.",
         "pendingChange": null
@@ -95,7 +95,7 @@
       "artsSupplementDeadline": {
         "value": "2026-12-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "",
         "pendingChange": null
@@ -103,7 +103,7 @@
       "decisionRelease": {
         "value": "2027-03-31",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "CORRECTED 2026-11-09: deadlines page now reads \"March 31: Undergraduate admission and financial aid decisions are released\" — one day earlier than the April 1 value previously recorded. Tuition deposit still due May 1.",
         "pendingChange": null
@@ -329,10 +329,10 @@
       },
       "deadline": {
         "value": "2027-03-01",
-        "sourceUrl": "https://bostonconservatory.berklee.edu/financial-aid",
-        "lastVerified": "2026-08-11",
+        "sourceUrl": "https://bostonconservatory.berklee.edu/financial-aid/determining-financial-need",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
-        "note": "Re-confirmed: \"If the FAFSA has been filled out by March 1, Boston Conservatory at Berklee will take the family's financial need into consideration when awarding scholarship aid.\" RE-CHECKED 2026-11-30: the financial-aid page no longer states this March 1 sentence explicitly (now only says \"Get started early\" and does not mention CSS Profile) — leaving value as-is since this is a carried-forward figure, not contradicted, but flagging for a closer manual look next pass.",
+        "note": "RESOLVED 2026-12-15: the main /financial-aid page now redirects to an unrelated Berklee Valencia (Spain) campus aid page — but the \"determining-financial-need\" subpage still works and still states \"If the FAFSA has been filled out by March 1, Boston Conservatory at Berklee will take the family's financial need into consideration when awarding scholarship aid.\" sourceUrl updated to this subpage since that's where the value was actually read.",
         "pendingChange": null
       },
       "requiresSeparateApp": {
@@ -367,10 +367,10 @@
     "cssCode": "",
     "priorityDeadline": {
       "value": "2027-03-01",
-      "sourceUrl": "https://bostonconservatory.berklee.edu/financial-aid",
-      "lastVerified": "2026-08-11",
+      "sourceUrl": "https://bostonconservatory.berklee.edu/financial-aid/determining-financial-need",
+      "lastVerified": "2026-12-15",
       "cycleStatus": "carried_from_2026",
-      "note": "FAFSA priority Mar 1 — re-confirmed. RE-CHECKED 2026-11-30: the financial-aid page no longer states this March 1 text explicitly — leaving value as-is (not contradicted), flagging for a closer manual look next pass.",
+      "note": "FAFSA priority Mar 1 — RESOLVED 2026-12-15: the main /financial-aid page now redirects to an unrelated Berklee Valencia (Spain) campus aid page, but the \"determining-financial-need\" subpage still states the March 1 FAFSA sentence. sourceUrl updated to this subpage. Also noted 2026-12-15: the admissions/deadlines page separately states a \"recommended FAFSA deadline\" tied to each application round (Dec 1 for Early Action, Jan 15 for Regular Action) — a different, earlier recommendation than this Mar 1 scholarship-consideration date; both appear to be live, not conflicting Facts.",
       "pendingChange": null
     },
     "url": "https://bostonconservatory.berklee.edu/financial-aid"

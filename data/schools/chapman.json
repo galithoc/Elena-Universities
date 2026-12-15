@@ -97,7 +97,7 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/early-options.aspx",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "confirmed_2027",
         "note": "Reconfirmed 2026-11-09 — page states \"ED I: November 1 deadline, mid-December notification.\"",
         "pendingChange": null
@@ -113,7 +113,7 @@
       "decisionRelease": {
         "value": "2026-12-15",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/early-options.aspx",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09 — page still describes ED I decision as \"mid-December notification.\"",
         "pendingChange": null
@@ -128,7 +128,7 @@
       "academicDeadline": {
         "value": "2027-01-15",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/index.aspx",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "confirmed_2027",
         "note": "Reconfirmed 2026-11-09 (also matches early-options.aspx: \"ED II: January 15 deadline\") — page states \"January 15, 2027 is the deadline for: Early Decision II (binding)...\"",
         "pendingChange": null
@@ -144,7 +144,7 @@
       "decisionRelease": {
         "value": "2027-02-05",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/early-options.aspx",
-        "lastVerified": "2026-12-07",
+        "lastVerified": "2026-12-15",
         "cycleStatus": "carried_from_2026",
         "note": "Reconfirmed 2026-11-09 — page states \"ED II: January 15 deadline, early to mid-February notification.\"",
         "pendingChange": null
@@ -212,7 +212,7 @@
     "prescreenRequired": {
       "value": true,
       "sourceUrl": "https://www.chapman.edu/copa/dance/admission.aspx",
-      "lastVerified": "2026-12-07",
+      "lastVerified": "2026-12-15",
       "cycleStatus": "carried_from_2026",
       "note": "Everyone majoring in Dance submits a pre-screening video; select applicants invited to a live audition. Reconfirmed Aug 2026: \"Select applicants will be invited to a live audition session (which are offered in person and virtually).\"",
       "pendingChange": null

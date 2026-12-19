@@ -202,8 +202,11 @@ def collect_items(meta, schools, progress):
                           "dtstamp": (progress or {}).get("updated"),
                           "summary_label": f"{short}: audition"
                                            + (f" — {where}" if where else ""),
-                          "description": " · ".join(
-                              x for x in (detail, booked.get("note") or "") if x)})
+                          "description": " · ".join(x for x in (
+                              detail,
+                              (f'travel {booked["travelFrom"]} to {booked["travelTo"]}'
+                               if booked.get("travelFrom") and booked.get("travelTo") else ""),
+                              booked.get("note") or "") if x)})
 
         # scholarships
         for sc in school.get("scholarships", []):

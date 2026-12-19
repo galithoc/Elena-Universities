@@ -848,6 +848,11 @@ function valBadge(fact) { if (!fact) return '—'; const v = fv(fact); const dis
 // question from San Juan — how few flights can cover these.
 const TRIP_GAP_DAYS = 4;
 
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+function dayName(iso) {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return DAY[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+}
 function stateOf(loc) {
   const m = /,\s*([A-Za-z]{2})\s*$/.exec(loc || '');
   return m ? m[1].toUpperCase() : (loc || '').trim().toLowerCase();
@@ -882,6 +887,7 @@ function travelLegs() {
     return {
       sid, short: (STATE.schools[sid] || {}).shortName || sid,
       date: bk.date, time: bk.time, endTime: bk.endTime, tz: bk.timezone, note: bk.note,
+      travelFrom: bk.travelFrom, travelTo: bk.travelTo,
       format: bk.format, location: bk.location || '',
       remote: bk.format === 'virtual',
       flights: by['travel-booked'] === 'done' || by['travel-booked'] === 'na',
@@ -904,11 +910,19 @@ function groupTrips(legs) {
   return trips;
 }
 
-function tripRange(t) {
-  const a = t.legs[0].date, b = t.legs[t.legs.length - 1].date;
+function tripWindow(t) {
+  const from = t.legs.map(l => l.travelFrom).filter(Boolean).sort()[0];
+  const to = t.legs.map(l => l.travelTo).filter(Boolean).sort().pop();
+  return from && to ? { from, to } : null;
+}
+function spanText(a, b) {
   if (a === b) return fmtDate(a);
   const [, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = b.split('-').map(Number);
   return m1 === m2 ? `${MON[m1 - 1]} ${d1}–${d2}, ${y2}` : `${MON[m1 - 1]} ${d1} – ${MON[m2 - 1]} ${d2}, ${y2}`;
+}
+function tripRange(t) {
+  const w = tripWindow(t);
+  return w ? spanText(w.from, w.to) : spanText(t.legs[0].date, t.legs[t.legs.length - 1].date);
 }
 
 function renderTravel() {
@@ -925,23 +939,25 @@ function renderTravel() {
   if (!trips.length) h += '<div class="empty">No in-person auditions booked yet. Add the date on a school\'s page and the trip appears here.</div>';
 
   trips.forEach(t => {
-    const nights = ord(t.legs[t.legs.length - 1].date) - ord(t.legs[0].date);
+    const w = tripWindow(t);
+    const start = w ? w.from : t.legs[0].date;
+    const nights = (w ? ord(w.to) - ord(w.from) : ord(t.legs[t.legs.length - 1].date) - ord(t.legs[0].date));
     const allBooked = t.legs.every(l => l.flights && l.hotel);
     const needs = [
       t.legs.some(l => !l.flights) ? 'flights' : '',
       t.legs.some(l => !l.hotel) ? 'hotel' : '',
     ].filter(Boolean);
-    const days = daysUntil(t.legs[0].date);
+    const days = daysUntil(start);
     h += `<div class="trip ${allBooked ? 'booked' : ''}">
       <div class="trip-h">
         <div class="trip-when">${esc(tripRange(t))}</div>
-        <div class="trip-meta">${esc(bkCountdown(t.legs[0].date))} away${nights ? ` · ${nights + 1} days on the ground` : ''}
+        <div class="trip-meta">${esc(bkCountdown(start))} away${nights ? ` · ${nights + 1} days` : ''}${w ? '' : ' <span class="trip-need">· travel dates not set</span>'}
           ${t.legs.length > 1 ? ` · <b>${t.legs.length} schools, one trip</b>` : ''}
           ${needs.length ? ` · <span class="trip-need">still to book: ${esc(needs.join(' + '))}</span>` : ' · <span class="trip-ok">fully booked</span>'}</div>
       </div>`;
     t.legs.forEach(l => {
       h += `<div class="trip-leg" style="--accent:${esc(schoolAccent(l.sid))}">
-        <div class="tl-date">${fmtDate(l.date)}${l.time ? `<span class="tl-time">${esc(bookedTimeText(l))}${l.tz ? ` ${esc(l.tz.split('/').pop().replace(/_/g, ' '))}` : ''}</span>` : ''}</div>
+        <div class="tl-date">${esc(dayName(l.date))} ${fmtDate(l.date)}${l.time ? `<span class="tl-time">${esc(bookedTimeText(l))}${l.tz ? ` ${esc(l.tz.split('/').pop().replace(/_/g, ' '))}` : ''}</span>` : ''}</div>
         <div class="tl-body">
           <a class="tl-school" href="#/school/${esc(l.sid)}">${esc(l.short)} →</a>
           <div class="tl-loc">${esc(l.location || 'location not recorded')}</div>

@@ -93,12 +93,20 @@ refresh can ever discover it; it is family data and lives here:
   "endTime": "14:30",                // optional HH:MM; set when the audition runs
                                      // as a block, which changes the travel day.
                                      // Requires `time`, and must be after it.
+  "travelFrom": "2026-12-04",        // optional: the trip around it, which is
+  "travelTo": "2026-12-06",          // what actually gets booked. Must contain
+                                     // `date`; validate.py errors if it does not.
   "timezone": "America/New_York",    // IANA — a time without one reads as school-local, not AST
   "format": "virtual",               // same enum as auditions[].format
   "location": "online",
   "note": ""
 }
 ```
+
+A trip covering several schools carries the same window on each of them (the
+New York trip is on both Pace and Purchase); the travel page takes the min and
+max across a trip's legs, so a divergence widens the window rather than
+breaking it.
 
 Travel is tracked as two checklist items, not one: `travel-booked` ("Flights
 booked") and `hotel-booked` ("Hotel booked"). They go out of step constantly —

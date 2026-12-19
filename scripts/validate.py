@@ -30,7 +30,8 @@ CHECK_STATUS = {"todo", "in_progress", "done", "blocked", "na"}
 CHECK_OWNER = {"elena", "parents", "both"}
 SCHOOL_STATUS = {"active", "applied", "admitted", "denied", "waitlisted", "withdrawn"}
 CHANGELOG_TYPES = {"confirmed", "changed", "new", "proposed", "resolved", "added_school", "note"}
-BOOKED_KEYS = {"auditionId", "date", "time", "endTime", "timezone", "format", "location", "note"}
+BOOKED_KEYS = {"auditionId", "date", "time", "endTime", "travelFrom", "travelTo",
+               "timezone", "format", "location", "note"}
 DATE_KEYS = {"academicDeadline", "artsSupplementDeadline", "decisionRelease", "deadline",
              "date", "registrationOpens", "registrationDeadline", "priorityDeadline"}
 FACT_KEYS = {"value", "sourceUrl", "lastVerified", "cycleStatus"}
@@ -235,6 +236,21 @@ def check_booked(ctx, booked, audition_ids):
         err(f"{ctx}: auditionBooked.endTime is set but time is null")
     if "time" in times and "endTime" in times and times["endTime"] <= times["time"]:
         err(f"{ctx}: auditionBooked.endTime {booked['endTime']!r} is not after time {t!r}")
+    tf, tt = parse_iso(booked.get("travelFrom")), parse_iso(booked.get("travelTo"))
+    for key in ("travelFrom", "travelTo"):
+        if booked.get(key) is not None and parse_iso(booked[key]) is None:
+            err(f"{ctx}: auditionBooked.{key} {booked[key]!r} is not YYYY-MM-DD")
+    if tf and tt and tt < tf:
+        err(f"{ctx}: auditionBooked.travelTo {tt} is before travelFrom {tf}")
+    # The whole point of the window is that it covers the audition.
+    if d and parse_iso(d):
+        ad = parse_iso(d)
+        if tf and ad < tf:
+            err(f"{ctx}: audition {ad} is before the travel window starts ({tf})")
+        if tt and ad > tt:
+            err(f"{ctx}: audition {ad} is after the travel window ends ({tt})")
+    if (tf and not tt) or (tt and not tf):
+        warn(f"{ctx}: auditionBooked has only one side of the travel window")
     fmt = booked.get("format")
     if fmt is not None and fmt not in AUD_FORMATS:
         err(f"{ctx}: auditionBooked.format {fmt!r} not in {sorted(AUD_FORMATS)}")

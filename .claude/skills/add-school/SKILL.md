@@ -39,8 +39,8 @@ Add one school to the tracker. Read `CLAUDE.md` first (the data contract).
    `auditionBooked` block (see CLAUDE.md), empty `notes`, and
    the standard 10-item checklist (copy the shape from an existing school:
    supp-essays, recs-requested, prescreen-filmed, prescreen-submitted,
-   app-submitted, audition-registered, travel-booked, audition-done, aid-docs,
-   decision — each `status: "todo"`).
+   app-submitted, audition-registered, travel-booked ("Flights booked"),
+   hotel-booked, audition-done, aid-docs, decision — each `status: "todo"`).
 
 6. **Changelog.** Append an entry of type `added_school` describing the add.
 

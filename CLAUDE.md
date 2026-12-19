@@ -100,6 +100,12 @@ refresh can ever discover it; it is family data and lives here:
 }
 ```
 
+Travel is tracked as two checklist items, not one: `travel-booked` ("Flights
+booked") and `hotel-booked` ("Hotel booked"). They go out of step constantly —
+flights get locked in early and hotels much later — and a single box hid which
+half was outstanding. `hotel-booked` is `na` for a school whose audition is
+already done or needs no travel.
+
 This is a plain object, NOT a `Fact`: there is no `sourceUrl` or `cycleStatus`,
 because the family is the source. Refresh flows must not touch it.
 `validate.py` warns when a school's `audition-registered` checklist item is done

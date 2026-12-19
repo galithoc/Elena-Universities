@@ -884,7 +884,9 @@ function travelLegs() {
       date: bk.date, time: bk.time, endTime: bk.endTime, tz: bk.timezone, note: bk.note,
       format: bk.format, location: bk.location || '',
       remote: bk.format === 'virtual',
-      travelBooked: by['travel-booked'] === 'done' || by['travel-booked'] === 'na',
+      flights: by['travel-booked'] === 'done' || by['travel-booked'] === 'na',
+      hotel: by['hotel-booked'] === 'done' || by['hotel-booked'] === 'na',
+      hotelNA: by['hotel-booked'] === 'na',
       done: by['audition-done'] === 'done',
     };
   }).filter(Boolean).sort((a, b) => ord(a.date) - ord(b.date));
@@ -924,13 +926,18 @@ function renderTravel() {
 
   trips.forEach(t => {
     const nights = ord(t.legs[t.legs.length - 1].date) - ord(t.legs[0].date);
-    const allBooked = t.legs.every(l => l.travelBooked);
+    const allBooked = t.legs.every(l => l.flights && l.hotel);
+    const needs = [
+      t.legs.some(l => !l.flights) ? 'flights' : '',
+      t.legs.some(l => !l.hotel) ? 'hotel' : '',
+    ].filter(Boolean);
     const days = daysUntil(t.legs[0].date);
     h += `<div class="trip ${allBooked ? 'booked' : ''}">
       <div class="trip-h">
         <div class="trip-when">${esc(tripRange(t))}</div>
         <div class="trip-meta">${esc(bkCountdown(t.legs[0].date))} away${nights ? ` · ${nights + 1} days on the ground` : ''}
-          ${t.legs.length > 1 ? ` · <b>${t.legs.length} schools, one trip</b>` : ''}</div>
+          ${t.legs.length > 1 ? ` · <b>${t.legs.length} schools, one trip</b>` : ''}
+          ${needs.length ? ` · <span class="trip-need">still to book: ${esc(needs.join(' + '))}</span>` : ' · <span class="trip-ok">fully booked</span>'}</div>
       </div>`;
     t.legs.forEach(l => {
       h += `<div class="trip-leg" style="--accent:${esc(schoolAccent(l.sid))}">
@@ -940,9 +947,13 @@ function renderTravel() {
           <div class="tl-loc">${esc(l.location || 'location not recorded')}</div>
           ${l.note ? `<div class="fact-note">${esc(l.note)}</div>` : ''}
         </div>
-        <div class="tl-flag">${l.travelBooked
-          ? '<span class="st ok">travel booked</span>'
-          : `<span class="st ${days <= 30 ? 'bad' : 'warn'}">book travel</span>`}</div>
+        <div class="tl-flag">${[
+          l.flights ? '<span class="st ok">flights</span>'
+            : `<span class="st ${days <= 30 ? 'bad' : 'warn'}">book flights</span>`,
+          l.hotelNA ? ''
+            : l.hotel ? '<span class="st ok">hotel</span>'
+            : `<span class="st ${days <= 30 ? 'bad' : 'warn'}">book hotel</span>`,
+        ].join('')}</div>
       </div>`;
     });
     regionNotesFor(t.legs).forEach(n => {

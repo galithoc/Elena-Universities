@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-19",
   "global": {
     "checklist": [
       {
@@ -113,7 +113,16 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
+          "label": "Flights booked",
+          "status": "done",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
           "status": "todo",
           "owner": "parents",
           "due": null,
@@ -221,7 +230,16 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
+          "label": "Flights booked",
+          "status": "todo",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": null
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
           "status": "todo",
           "owner": "parents",
           "due": null,
@@ -329,12 +347,21 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
-          "status": "todo",
+          "label": "Flights booked",
+          "status": "done",
           "owner": "parents",
           "due": null,
           "note": "",
-          "doneOn": null
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
+          "status": "done",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": "2026-12-19"
         },
         {
           "id": "audition-done",
@@ -375,7 +402,7 @@
         "date": "2027-02-06",
         "time": "09:00",
         "endTime": null,
-        "timezone": null,
+        "timezone": "America/New_York",
         "format": "in_person",
         "location": "Purchase, NY",
         "note": ""
@@ -437,12 +464,21 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
-          "status": "todo",
+          "label": "Flights booked",
+          "status": "done",
           "owner": "parents",
           "due": null,
           "note": "",
-          "doneOn": null
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
+          "status": "done",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": "2026-12-19"
         },
         {
           "id": "audition-done",
@@ -545,12 +581,21 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
+          "label": "Flights booked",
           "status": "done",
           "owner": "parents",
           "due": null,
           "note": "",
-          "doneOn": "2026-11-14"
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
+          "status": "na",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": null
         },
         {
           "id": "audition-done",
@@ -587,13 +632,13 @@
       "status": "active",
       "decision": null,
       "auditionBooked": {
-        "auditionId": null,
-        "date": null,
+        "auditionId": "aud-live",
+        "date": "2027-01-17",
         "time": null,
         "endTime": null,
-        "timezone": null,
-        "format": null,
-        "location": null,
+        "timezone": "America/Los_Angeles",
+        "format": "in_person",
+        "location": "Los Angeles, CA",
         "note": ""
       },
       "checklist": [
@@ -645,15 +690,24 @@
         {
           "id": "audition-registered",
           "label": "Audition registered",
-          "status": "todo",
+          "status": "done",
           "owner": "parents",
           "due": null,
           "note": "",
-          "doneOn": null
+          "doneOn": "2026-12-19"
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
+          "label": "Flights booked",
+          "status": "done",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
           "status": "todo",
           "owner": "parents",
           "due": null,
@@ -761,12 +815,21 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
+          "label": "Flights booked",
           "status": "done",
           "owner": "parents",
           "due": null,
           "note": "",
-          "doneOn": "2026-11-14"
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
+          "status": "na",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": null
         },
         {
           "id": "audition-done",
@@ -869,7 +932,16 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
+          "label": "Flights booked",
+          "status": "done",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
           "status": "todo",
           "owner": "parents",
           "due": null,
@@ -984,7 +1056,16 @@
         },
         {
           "id": "travel-booked",
-          "label": "Flights / hotel booked",
+          "label": "Flights booked",
+          "status": "done",
+          "owner": "parents",
+          "due": null,
+          "note": "",
+          "doneOn": "2026-12-19"
+        },
+        {
+          "id": "hotel-booked",
+          "label": "Hotel booked",
           "status": "todo",
           "owner": "parents",
           "due": null,

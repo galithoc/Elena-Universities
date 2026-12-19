@@ -366,3 +366,6 @@ table.compare td .badge{margin-left:4px}
 }
 .trip-note{font-family:var(--sans);font-size:12.5px;line-height:1.5;color:var(--ink-soft);
   margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.trip-need{color:#d9a441;font-weight:600}
+.trip-ok{color:#7fbf7f;font-weight:600}
+.tl-flag{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}

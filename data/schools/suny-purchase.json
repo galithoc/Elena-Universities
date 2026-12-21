@@ -56,17 +56,17 @@
       "academicDeadline": {
         "value": "2027-02-01",
         "sourceUrl": "https://www.purchase.edu/admissions/apply-to-purchase/deadlines/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-21",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-09-21. Dance BFA Application Deadline: Feb 1, 2027, listed under the deadlines page's 'Fall 2027' cycle section. EA is NOT offered to Dance.",
+        "note": "Reconfirmed 2026-09-21. Dance BFA Application Deadline: Feb 1, 2027, listed under the deadlines page's 'Fall 2027' cycle section. EA is NOT offered to Dance. Reconfirmed again 2026-12-21 (page now labels the row only \"Fall Application\"/\"Portfolio Submission\" rather than restating \"Fall 2027\" by name, but the Dance row's 2027 dates are unchanged).",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
         "value": "2027-02-08",
         "sourceUrl": "https://www.purchase.edu/admissions/apply-to-purchase/deadlines/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-21",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-09-21. Portfolio Submission (resume + photo + $65 fee) due Feb 8, 2027 per the Fall 2027 Dance BFA row on the deadlines page — unlocks audition sign-up.",
+        "note": "Reconfirmed 2026-09-21. Portfolio Submission (resume + photo + $65 fee) due Feb 8, 2027 per the Fall 2027 Dance BFA row on the deadlines page — unlocks audition sign-up. Reconfirmed again 2026-12-21, unchanged.",
         "pendingChange": null
       },
       "decisionRelease": {
@@ -93,9 +93,9 @@
     "fee": {
       "value": "$65 audition fee (+ $50 application fee)",
       "sourceUrl": "https://www.purchase.edu/admissions/apply-to-purchase/dance/",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-21",
       "cycleStatus": "carried_from_2026",
-      "note": "Non-refundable audition fee, paid via the Admissions Portal. Re-confirmed 2026-09-21 (\"$65 non-refundable fee\") on the live Fall-2027 audition-info page.",
+      "note": "Non-refundable audition fee, paid via the Admissions Portal. Re-confirmed 2026-09-21 (\"$65 non-refundable fee\") on the live Fall-2027 audition-info page. Reconfirmed again 2026-12-21.",
       "pendingChange": null
     },
     "deadline": {
@@ -138,9 +138,9 @@
         }
       ],
       "sourceUrl": "https://www.purchase.edu/admissions/apply-to-purchase/dance/",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-21",
       "cycleStatus": "carried_from_2026",
-      "note": "Reconfirmed 2026-09-21 (90-second solo, resume, photo, recommendation, essay copy all still stated as before).",
+      "note": "Reconfirmed 2026-09-21 (90-second solo, resume, photo, recommendation, essay copy all still stated as before). Reconfirmed again 2026-12-21.",
       "pendingChange": null
     }
   },
@@ -154,9 +154,9 @@
       "date": {
         "value": "2027-02-06",
         "sourceUrl": "https://www.purchase.edu/admissions/apply-to-purchase/dance/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-21",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-09-21 — all four Fall 2027 on-campus audition dates unchanged: Sat Feb 6, Fri Feb 12, Sat Feb 20, Fri Feb 26, 2027. Value here is the earliest date; see the audition's 'notes' field for the full list. No tour cities for Dance.",
+        "note": "Reconfirmed 2026-09-21 — all four Fall 2027 on-campus audition dates unchanged: Sat Feb 6, Fri Feb 12, Sat Feb 20, Fri Feb 26, 2027. Value here is the earliest date; see the audition's 'notes' field for the full list. Reconfirmed again 2026-12-21. The same page also now lists a fifth, off-campus Chicago date (Sat Jan 23, 2027) — tracked separately as audition 'aud-chicago'.",
         "pendingChange": null
       },
       "time": "",
@@ -190,9 +190,9 @@
       "date": {
         "value": null,
         "sourceUrl": "https://www.purchase.edu/admissions/apply-to-purchase/dance/",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-21",
         "cycleStatus": "tbd",
-        "note": "Re-checked 2026-11-23 (and 2026-09-21): page still frames this ONLY for international applicants — exact quote: \"International Applicants: If you are unable to attend in person, please contact dance@purchase.edu to discuss alternate arrangements.\" No mention of a domestic/distance path. A PR-based applicant's eligibility remains UNCONFIRMED — still requires directly emailing dance@purchase.edu.",
+        "note": "Re-checked 2026-11-23, 2026-09-21, and again 2026-12-21: page still frames this ONLY for international applicants — exact quote: \"International Applicants: If you are unable to attend in person, please contact dance@purchase.edu to discuss alternate arrangements.\" No mention of a domestic/distance path. A PR-based applicant's eligibility remains UNCONFIRMED — still requires directly emailing dance@purchase.edu.",
         "pendingChange": null
       },
       "time": "",
@@ -216,6 +216,42 @@
       },
       "status": "tbd",
       "notes": "HIGH-PRIORITY open question — do not assume the on-campus requirement is waived. Aug 2026: audition page's alternate-arrangement language is still explicitly scoped to \"International Applicants\" only; still need to email dance@purchase.edu to ask whether a PR-based domestic applicant qualifies."
+    },
+    {
+      "id": "aud-chicago",
+      "label": "Off-campus audition (Chicago)",
+      "format": "in_person",
+      "city": "Chicago, IL",
+      "venue": "",
+      "date": {
+        "value": "2027-01-23",
+        "sourceUrl": "https://www.purchase.edu/admissions/apply-to-purchase/dance/",
+        "lastVerified": "2026-12-21",
+        "cycleStatus": "confirmed_2027",
+        "note": "Newly discovered 2026-12-21: the dance admissions/audition page now lists an off-campus date — \"Off-campus (Chicago): Saturday, January 23, 2027\" — alongside the four on-campus Westchester dates. Not previously tracked; likely the IABD Chicago convention (other peer schools' Jan 2027 Chicago tour stops cluster around this date).",
+        "pendingChange": null
+      },
+      "time": "",
+      "timezone": "America/Chicago",
+      "registrationUrl": "",
+      "registrationOpens": {
+        "value": null,
+        "sourceUrl": "",
+        "lastVerified": "2026-12-21",
+        "cycleStatus": "tbd",
+        "note": "No registration-opens date published alongside this new date.",
+        "pendingChange": null
+      },
+      "registrationDeadline": {
+        "value": null,
+        "sourceUrl": "",
+        "lastVerified": "2026-12-21",
+        "cycleStatus": "tbd",
+        "note": "No distinct registration cutoff published for this date beyond the Feb 8, 2027 Portfolio Submission deadline.",
+        "pendingChange": null
+      },
+      "status": "announced",
+      "notes": "New this pass (2026-12-21) — first time an off-campus Dance audition city has been published for Purchase. Earliest of all five Fall 2027 audition dates; could combine with other schools' January Chicago/tour stops. Needs a human spot-check (venue, format, whether it's an official Purchase-run session vs. a showcase/IABD-style event) before relying on it for travel planning."
     }
   ],
   "academics": {

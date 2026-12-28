@@ -97,25 +97,25 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/early-options.aspx",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-11-09 — page states \"ED I: November 1 deadline, mid-December notification.\"",
+        "note": "Reconfirmed 2026-11-09 — page states \"ED I: November 1 deadline, mid-December notification.\" Reconfirmed again 2026-12-28.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
         "value": "2026-11-06",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/creative-supplement.aspx",
-        "lastVerified": "2026-12-21",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Corrected: Creative Supplement due five days after the app deadline (per creative-supplement.aspx), not on the same date. Nov 1, 2026 + 5 days = Nov 6, 2026. Reconfirmed 2026-11-09 — page's own worked example: \"November 6 if the application was due November 1.\" Reconfirmed again 2026-12-21.",
+        "note": "Corrected: Creative Supplement due five days after the app deadline (per creative-supplement.aspx), not on the same date. Nov 1, 2026 + 5 days = Nov 6, 2026. Reconfirmed 2026-11-09 — page's own worked example: \"November 6 if the application was due November 1.\" Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "decisionRelease": {
         "value": "2026-12-15",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/first-year/early-options.aspx",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Reconfirmed 2026-11-09 — page still describes ED I decision as \"mid-December notification.\"",
+        "note": "Reconfirmed 2026-11-09 and 2026-12-28 — page still describes ED I decision as \"mid-December notification.\"",
         "pendingChange": null
       },
       "notes": ""
@@ -136,9 +136,9 @@
       "artsSupplementDeadline": {
         "value": "2027-01-20",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/creative-supplement.aspx",
-        "lastVerified": "2026-12-21",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Corrected: Creative Supplement due five days after the app deadline. Jan 15, 2027 + 5 days = Jan 20, 2027. Reconfirmed 2026-11-09 and again 2026-12-21.",
+        "note": "Corrected: Creative Supplement due five days after the app deadline. Jan 15, 2027 + 5 days = Jan 20, 2027. Reconfirmed 2026-11-09, 2026-12-21, and 2026-12-28.",
         "pendingChange": null
       },
       "decisionRelease": {
@@ -167,9 +167,9 @@
       "artsSupplementDeadline": {
         "value": "2027-01-20",
         "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/creative-supplement.aspx",
-        "lastVerified": "2026-12-21",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Corrected: Creative Supplement due five days after the app deadline. Jan 15, 2027 + 5 days = Jan 20, 2027. Reconfirmed 2026-11-09 and again 2026-12-21.",
+        "note": "Corrected: Creative Supplement due five days after the app deadline. Jan 15, 2027 + 5 days = Jan 20, 2027. Reconfirmed 2026-11-09, 2026-12-21, and 2026-12-28.",
         "pendingChange": null
       },
       "decisionRelease": {
@@ -187,9 +187,9 @@
     "portal": {
       "value": "Chapman Creative Supplement (Slate Application Status Page)",
       "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/creative-supplement.aspx",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Not Acceptd — Chapman's own portal; appears 24–48h after the Common App is submitted. Reconfirmed name (\"Application Status Page\") 2026-11-09.",
+      "note": "Not Acceptd — Chapman's own portal; appears 24–48h after the Common App is submitted. Reconfirmed name (\"Application Status Page\") 2026-11-09 and 2026-12-28.",
       "pendingChange": null
     },
     "portalUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/creative-supplement.aspx",
@@ -204,17 +204,17 @@
     "deadline": {
       "value": "2026-11-06",
       "sourceUrl": "https://www.chapman.edu/admission/undergraduate/how-to-apply/creative-supplement.aspx",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Corrected: page now reads \"Your Creative Supplement will be due five days after your application deadline\" (due AFTER, not by/before). Shown here aligned to EA/ED I (Nov 1, 2026 + 5 days). ED II/RD applicants: supplement due Jan 20, 2027 — see that round's artsSupplementDeadline. Reconfirmed 2026-11-09 and again 2026-12-21.",
+      "note": "Corrected: page now reads \"Your Creative Supplement will be due five days after your application deadline\" (due AFTER, not by/before). Shown here aligned to EA/ED I (Nov 1, 2026 + 5 days). ED II/RD applicants: supplement due Jan 20, 2027 — see that round's artsSupplementDeadline. Reconfirmed 2026-11-09, 2026-12-21, and 2026-12-28.",
       "pendingChange": null
     },
     "prescreenRequired": {
       "value": true,
       "sourceUrl": "https://www.chapman.edu/copa/dance/admission.aspx",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Everyone majoring in Dance submits a pre-screening video; select applicants invited to a live audition. Reconfirmed Aug 2026: \"Select applicants will be invited to a live audition session (which are offered in person and virtually).\" Reconfirmed again 2026-12-21.",
+      "note": "Everyone majoring in Dance submits a pre-screening video; select applicants invited to a live audition. Reconfirmed Aug 2026: \"Select applicants will be invited to a live audition session (which are offered in person and virtually).\" Reconfirmed again 2026-12-21 and 2026-12-28.",
       "pendingChange": null
     },
     "videoSpec": {
@@ -265,9 +265,9 @@
       "date": {
         "value": null,
         "sourceUrl": "https://www.chapman.edu/copa/dance/admission.aspx",
-        "lastVerified": "2026-12-21",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "tbd",
-        "note": "Invitees pick from a variety of dates; dates released by email after prescreen review (~Dec–Feb). Rechecked Aug 2026 — page still says only \"Select applicants will be invited to a live audition session (which are offered in person and virtually)\"; no 2027-cycle dates posted yet, as expected this early. Rechecked again 2026-12-21 — still no specific dates published.",
+        "note": "Invitees pick from a variety of dates; dates released by email after prescreen review (~Dec–Feb). Rechecked Aug 2026 — page still says only \"Select applicants will be invited to a live audition session (which are offered in person and virtually)\"; no 2027-cycle dates posted yet, as expected this early. Rechecked again 2026-12-21 and 2026-12-28 — still no specific dates published.",
         "pendingChange": null
       },
       "time": "",
@@ -301,9 +301,9 @@
       "date": {
         "value": null,
         "sourceUrl": "https://www.chapman.edu/copa/dance/admission.aspx",
-        "lastVerified": "2026-12-21",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "tbd",
-        "note": "Virtual live-audition option offered to invited applicants. Rechecked Aug 2026 — no 2027-cycle dates posted yet, as expected this early. Rechecked again 2026-12-21 — still no specific dates published.",
+        "note": "Virtual live-audition option offered to invited applicants. Rechecked Aug 2026 — no 2027-cycle dates posted yet, as expected this early. Rechecked again 2026-12-21 and 2026-12-28 — still no specific dates published.",
         "pendingChange": null
       },
       "time": "",

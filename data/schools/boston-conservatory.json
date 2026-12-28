@@ -56,28 +56,28 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Reconfirmed 2026-11-09: \"Your application and pre-screen materials (if applicable) must be completed by this date\" = Nov 1. Supporting documents (transcripts, recs, online interview) due separately by Dec 1.",
+        "note": "Reconfirmed 2026-11-09: \"Your application and pre-screen materials (if applicable) must be completed by this date\" = Nov 1. Supporting documents (transcripts, recs, online interview) due separately by Dec 1. Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Pre-screen (if required) due with the application, Nov 1. Reconfirmed 2026-11-09.",
+        "note": "Pre-screen (if required) due with the application, Nov 1. Reconfirmed 2026-11-09 and again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "decisionRelease": {
         "value": "2027-01-31",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Deadlines page: \"Notification of Early Action admissions and scholarship decisions are issued\" Jan 31.",
+        "note": "Deadlines page: \"Notification of Early Action admissions and scholarship decisions are issued\" Jan 31. Reconfirmed 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
-      "notes": "EA audition completion cutoff confirmed as Jan 21 on the deadlines page (\"Auditions to the Dance, Music, and Theater Divisions completed by January 21 are Early-Action eligible\"). Note: the audition-dates-and-locations page footnote instead says auditioning \"by January 20\" for EA eligibility — minor Jan 20 vs Jan 21 discrepancy between the two official pages, unresolved."
+      "notes": "EA audition completion cutoff confirmed as Jan 21 on the deadlines page (\"Auditions to the Dance, Music, and Theater Divisions completed by January 21 are Early-Action eligible\"). Note: the audition-dates-and-locations page footnote instead says auditioning \"by January 20\" for EA eligibility — minor Jan 20 vs Jan 21 discrepancy between the two official pages, reconfirmed still unresolved 2026-12-21 and 2026-12-28."
     },
     {
       "id": "ra",
@@ -87,25 +87,25 @@
       "academicDeadline": {
         "value": "2026-12-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Reconfirmed 2026-11-09: \"Your application and pre-screen materials (if applicable) must be submitted by this date\" = Dec 1 (pre-screen materials recommended by Nov 1). Supporting documents due separately by Jan 15.",
+        "note": "Reconfirmed 2026-11-09: \"Your application and pre-screen materials (if applicable) must be submitted by this date\" = Dec 1 (pre-screen materials recommended by Nov 1). Supporting documents due separately by Jan 15. Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
         "value": "2026-12-01",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "",
+        "note": "Reconfirmed 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "decisionRelease": {
         "value": "2027-03-31",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "CORRECTED 2026-11-09: deadlines page now reads \"March 31: Undergraduate admission and financial aid decisions are released\" — one day earlier than the April 1 value previously recorded. Tuition deposit still due May 1.",
+        "note": "CORRECTED 2026-11-09: deadlines page now reads \"March 31: Undergraduate admission and financial aid decisions are released\" — one day earlier than the April 1 value previously recorded. Tuition deposit still due May 1. Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "notes": "Supporting documents (transcripts, recommendation letters, online interview) due Jan 15."
@@ -140,9 +140,9 @@
     "prescreenRequired": {
       "value": true,
       "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/dance-audition-requirements",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Reconfirmed 2026-11-09: pre-recorded material submitted; for the online option, ballet + modern submitted 48h before the live online audition. Page still does not tie any of this explicitly to \"Fall 2027\" or the \"2026-27\" cycle.",
+      "note": "Reconfirmed 2026-11-09: pre-recorded material submitted; for the online option, ballet + modern submitted 48h before the live online audition. Page still does not tie any of this explicitly to \"Fall 2027\" or the \"2026-27\" cycle. Reconfirmed again 2026-12-28.",
       "pendingChange": null
     },
     "videoSpec": {
@@ -157,9 +157,9 @@
         }
       ],
       "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/dance-audition-requirements",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Reconfirmed 2026-11-09, unchanged. Also newly found 2026-11-23: the page describes a third, request-only fallback — \"Video-only: Permitted only if you cannot attend in person or online. You may request to audition entirely by video recording\" — distinct from the scheduled live-online date (see the aud-online audition's notes).",
+      "note": "Reconfirmed 2026-11-09, unchanged. Also newly found 2026-11-23: the page describes a third, request-only fallback — \"Video-only: Permitted only if you cannot attend in person or online. You may request to audition entirely by video recording\" — distinct from the scheduled live-online date (see the aud-online audition's notes). Reconfirmed again 2026-12-28.",
       "pendingChange": null
     }
   },
@@ -173,9 +173,9 @@
       "date": {
         "value": "2026-11-14",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/audition-dates-and-locations",
-        "lastVerified": "2026-11-23",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Earliest of many announced in-person dates shared by both tracks (soonest-upcoming, used as the canonical single value for this Fact). CORRECTED 2026-09-21: the audition-dates-and-locations page's own per-track listing shows Contemporary Dance's exclusive Boston on-campus date is Jan 16, 2027 (not Jan 17 as previously recorded) -- Commercial Dance's exclusive on-campus date is Jan 17, 2027 instead. Full list, EA-eligible dates marked with *: Nov 14, 2026* (Boston, on campus), Nov 21, 2026* (Boston, on campus), Jan 3, 2027* (Atlanta, GA), Jan 5, 2027* (Chicago, IL), Jan 7, 2027* (New York, NY), Jan 8, 2027* (New York, NY), Jan 16, 2027* (Boston, on campus -- Contemporary only), Jan 24, 2027 (Los Angeles, CA), Jan 30, 2027 (Boston, on campus), Feb 6, 2027 (Boston, on campus). Page text doesn't literally say \"Fall 2027\"/\"2026-27,\" though the date range only makes sense for that cycle.",
+        "note": "Reconfirmed unchanged 2026-12-28 (same 14-date list, EA cutoff still stated as \"January 20\" on this page vs \"January 21\" on the deadlines page — see rounds.ea.notes). Earliest of many announced in-person dates shared by both tracks (soonest-upcoming, used as the canonical single value for this Fact). CORRECTED 2026-09-21: the audition-dates-and-locations page's own per-track listing shows Contemporary Dance's exclusive Boston on-campus date is Jan 16, 2027 (not Jan 17 as previously recorded) -- Commercial Dance's exclusive on-campus date is Jan 17, 2027 instead. UPDATED 2026-12-21 — the page's \"Contemporary Dance\" section (the section is no longer titled \"Contemporary Dance Performance\") now lists a revised tour schedule: the Atlanta date moved from Jan 3 to Jan 4, 2027, and the two New York dates moved from Jan 7/Jan 8 to Jan 6/Jan 7, 2027; two new non-EA-eligible dates were also added, Jan 13, 2027 (Chicago, IL) and Jan 22, 2027 (Chicago, IL — IABD convention, \"Students must register for IABD independently to audition\"). Full current list, EA-eligible dates marked with *: Nov 14, 2026* (Boston, on campus), Nov 21, 2026* (Boston, on campus), Dec 5, 2026* (Online), Jan 4, 2027* (Atlanta, GA), Jan 5, 2027* (Chicago, IL), Jan 6, 2027* (New York, NY), Jan 7, 2027* (New York, NY), Jan 13, 2027 (Chicago, IL), Jan 16, 2027* (Boston, on campus -- Contemporary only), Jan 22, 2027 (Chicago, IL -- IABD), Jan 24, 2027 (Los Angeles, CA), Jan 30, 2027 (Boston, on campus), Feb 6, 2027 (Boston, on campus), Feb 13, 2027 (Online). Page text doesn't literally say \"Fall 2027\"/\"2026-27,\" though the date range only makes sense for that cycle. Page also notes all dates are \"tentative\" pending finalization in the application portal's \"My Events.\"",
         "pendingChange": null
       },
       "time": "",
@@ -209,9 +209,9 @@
       "date": {
         "value": "2026-11-14",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/audition-dates-and-locations",
-        "lastVerified": "2026-11-23",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Same shared schedule as Contemporary Dance Performance except the Boston-on-campus-only date, which for Commercial is Jan 17, 2027 (not Jan 16). CORRECTED 2026-09-21 (previously recorded swapped). Full list, EA-eligible dates marked *: Nov 14, 2026* (Boston), Nov 21, 2026* (Boston), Jan 3, 2027* (Atlanta, GA), Jan 5, 2027* (Chicago, IL), Jan 7, 2027* (New York, NY), Jan 8, 2027* (New York, NY), Jan 17, 2027* (Boston -- Commercial only), Jan 24, 2027 (Los Angeles, CA), Jan 30, 2027 (Boston), Feb 6, 2027 (Boston). Page doesn't literally say \"Fall 2027\"/\"2026-27.\"",
+        "note": "Reconfirmed unchanged 2026-12-28. Same shared schedule as Contemporary Dance except the Boston-on-campus-only date, which for Commercial is Jan 17, 2027 (not Jan 16). CORRECTED 2026-09-21 (previously recorded swapped). UPDATED 2026-12-21 — the Atlanta date moved from Jan 3 to Jan 4, 2027, and the two New York dates moved from Jan 7/Jan 8 to Jan 6/Jan 7, 2027; two new non-EA-eligible dates were also added, Jan 13, 2027 (Chicago, IL) and Jan 22, 2027 (Chicago, IL — IABD convention, \"Students must register for IABD independently to audition\"). Full current list, EA-eligible dates marked *: Nov 14, 2026* (Boston), Nov 21, 2026* (Boston), Dec 5, 2026* (Online), Jan 4, 2027* (Atlanta, GA), Jan 5, 2027* (Chicago, IL), Jan 6, 2027* (New York, NY), Jan 7, 2027* (New York, NY), Jan 13, 2027 (Chicago, IL), Jan 17, 2027* (Boston -- Commercial only), Jan 22, 2027 (Chicago, IL -- IABD), Jan 24, 2027 (Los Angeles, CA), Jan 30, 2027 (Boston), Feb 6, 2027 (Boston), Feb 13, 2027 (Online). Page doesn't literally say \"Fall 2027\"/\"2026-27.\" Page also notes all dates are \"tentative\" pending finalization in the application portal's \"My Events.\"",
         "pendingChange": null
       },
       "time": "",
@@ -245,9 +245,9 @@
       "date": {
         "value": "2026-12-05",
         "sourceUrl": "https://bostonconservatory.berklee.edu/admissions/audition-dates-and-locations",
-        "lastVerified": "2026-11-23",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "carried_from_2026",
-        "note": "Two online audition dates announced: Dec 5, 2026 (EA-eligible, per asterisk) and Feb 13, 2027 (Regular Action only). Using the earlier as the canonical value. Page doesn't literally say \"Fall 2027\"/\"2026-27.\"",
+        "note": "Two online audition dates announced: Dec 5, 2026 (EA-eligible, per asterisk) and Feb 13, 2027 (Regular Action only). Using the earlier as the canonical value. Page doesn't literally say \"Fall 2027\"/\"2026-27.\" Reconfirmed 2026-12-21 and 2026-12-28, unchanged.",
         "pendingChange": null
       },
       "time": "",

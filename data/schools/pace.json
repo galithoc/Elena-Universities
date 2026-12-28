@@ -80,9 +80,9 @@
       "academicDeadline": {
         "value": "2026-11-01",
         "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-09-21. Key Dates page, 'Fall 2027 Admission' section: 'November 1: Early Decision (Binding) Application Deadline.' Binding only if audition/interview completed by Dec 1 per pace.edu/sands/admissions.",
+        "note": "Reconfirmed 2026-09-21. Key Dates page, 'Fall 2027 Admission' section: 'November 1: Early Decision (Binding) Application Deadline.' Binding only if audition/interview completed by Dec 1 per pace.edu/sands/admissions. Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
@@ -94,16 +94,16 @@
         "pendingChange": {
           "proposedValue": "2027-01-04",
           "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-          "seenOn": "2026-11-30",
-          "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"upload pre-screen materials by January 4\") and the auditions-sands page (\"in-person audition or interview by January 4\"), plus the Dyson/School of Performing Arts page (redirect target of the stale performingarts.pace.edu/audition-dates URL), which also now reads \"January 4: Pre-screen Deadline.\" Reconfirmed 2026-11-30, now the FOURTH consecutive weekly refresh to see Jan 4 across four different Pace pages; a human should strongly consider accepting this proposedValue."
+          "seenOn": "2026-12-28",
+          "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"January 4: Pre-screen Deadline - all pre-screens must be in by this date\"). Reconfirmed 2026-12-28, now the SIXTH consecutive weekly refresh to see Jan 4 across multiple Pace pages; a human should strongly consider accepting this proposedValue."
         }
       },
       "decisionRelease": {
         "value": "2026-12-01",
         "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'December 1: Early Decision decision Notification.' pace.edu/sands/admissions confirms combined academic+artistic decision for ED applicants issued in December.",
+        "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'December 1: Early Decision decision Notification.' pace.edu/sands/admissions confirms combined academic+artistic decision for ED applicants issued in December. Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "notes": "Submit the Pace admissions application BEFORE beginning the artistic review."
@@ -116,9 +116,9 @@
       "academicDeadline": {
         "value": "2026-12-01",
         "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'December 1: Sands College of Performing Arts Application Deadline.'",
+        "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'December 1: Sands College of Performing Arts Application Deadline.' Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
@@ -130,16 +130,16 @@
         "pendingChange": {
           "proposedValue": "2027-01-04",
           "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-          "seenOn": "2026-11-30",
-          "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"upload pre-screen materials by January 4\") and the auditions-sands page (\"in-person audition or interview by January 4\"), plus the Dyson/School of Performing Arts page (redirect target of the stale performingarts.pace.edu/audition-dates URL), which also now reads \"January 4: Pre-screen Deadline.\" Reconfirmed 2026-11-30, now the FOURTH consecutive weekly refresh to see Jan 4 across four different Pace pages; a human should strongly consider accepting this proposedValue."
+          "seenOn": "2026-12-28",
+          "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"January 4: Pre-screen Deadline - all pre-screens must be in by this date\"). Reconfirmed 2026-12-28, now the SIXTH consecutive weekly refresh to see Jan 4 across multiple Pace pages; a human should strongly consider accepting this proposedValue."
         }
       },
       "decisionRelease": {
         "value": "2027-03-31",
         "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-        "lastVerified": "2026-11-23",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "confirmed_2027",
-        "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'March 31: Sands College of Performing Arts Decision Notification.'",
+        "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'March 31: Sands College of Performing Arts Decision Notification.' Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "notes": ""
@@ -152,9 +152,9 @@
       "academicDeadline": {
         "value": "2026-11-15",
         "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "confirmed_2027",
-        "note": "Newly found 2026-09-21: Key Dates page, Fall 2027 Admission section, lists a separate 'November 15: Early Action (Non-Binding) Application Deadline' — not previously tracked as its own round. Sands applicants presumably still follow the shared Jan 3 pre-screen pipeline; unclear how this interacts with the Sands-specific Dec 1 application deadline on the 'ed'/'final' rounds — needs a human/admissions-office check.",
+        "note": "Newly found 2026-09-21: Key Dates page, Fall 2027 Admission section, lists a separate 'November 15: Early Action (Non-Binding) Application Deadline' — not previously tracked as its own round. Sands applicants presumably still follow the shared Jan 3 pre-screen pipeline; unclear how this interacts with the Sands-specific Dec 1 application deadline on the 'ed'/'final' rounds — needs a human/admissions-office check. Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "artsSupplementDeadline": {
@@ -166,16 +166,16 @@
         "pendingChange": {
           "proposedValue": "2027-01-04",
           "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-          "seenOn": "2026-11-30",
-          "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"upload pre-screen materials by January 4\") and the auditions-sands page (\"in-person audition or interview by January 4\"), plus the Dyson/School of Performing Arts page (redirect target of the stale performingarts.pace.edu/audition-dates URL), which also now reads \"January 4: Pre-screen Deadline.\" Reconfirmed 2026-11-30, now the FOURTH consecutive weekly refresh to see Jan 4 across four different Pace pages; a human should strongly consider accepting this proposedValue."
+          "seenOn": "2026-12-28",
+          "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"January 4: Pre-screen Deadline - all pre-screens must be in by this date\"). Reconfirmed 2026-12-28, now the SIXTH consecutive weekly refresh to see Jan 4 across multiple Pace pages; a human should strongly consider accepting this proposedValue."
         }
       },
       "decisionRelease": {
         "value": "2026-12-15",
         "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-        "lastVerified": "2026-11-30",
+        "lastVerified": "2026-12-28",
         "cycleStatus": "confirmed_2027",
-        "note": "Newly found 2026-09-21: Key Dates page: 'December 15: Early Action decision Notification.'",
+        "note": "Newly found 2026-09-21: Key Dates page: 'December 15: Early Action decision Notification.' Reconfirmed again 2026-12-21 and 2026-12-28.",
         "pendingChange": null
       },
       "notes": "Newly discovered 2026-09-21 — a general Pace Early Action plan distinct from the existing 'ed' (binding ED) and 'final' (Sands application deadline) rounds. Also on this page: 'December 1: Early Action FAFSA priority Deadline' and 'February 15: Regular Decision FAFSA Priority Deadline' (RD FAFSA priority not yet separately modeled here). Needs a human check on how EA interacts with the Sands-specific Dec 1/Jan 3 pipeline."
@@ -185,18 +185,18 @@
     "portal": {
       "value": "Acceptd",
       "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/program-specific-requirements/auditions-sands",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "confirmed_2027",
-      "note": "VERIFIED source: applicants create one Acceptd profile and upload pre-screens for all Sands programs. Reconfirmed via pace.edu/sands/admissions ('Create profile on Acceptd and submit pre-screen materials').",
+      "note": "VERIFIED source: applicants create one Acceptd profile and upload pre-screens for all Sands programs. Reconfirmed via pace.edu/sands/admissions ('Create profile on Acceptd and submit pre-screen materials'). Reconfirmed again 2026-12-21 and 2026-12-28.",
       "pendingChange": null
     },
     "portalUrl": "https://app.getacceptd.com/pace",
     "fee": {
       "value": 90,
       "sourceUrl": "https://www.pace.edu/sands/admissions",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Reconfirmed 2026-09-21: 'A $90 non-refundable audition fee' collected at Acceptd upload. Page states no specific cycle year for the fee amount.",
+      "note": "Reconfirmed 2026-09-21 and 2026-12-28: 'A $90.00 non-refundable audition fee' collected at Acceptd upload. Page states no specific cycle year for the fee amount.",
       "pendingChange": null
     },
     "deadline": {
@@ -208,16 +208,16 @@
       "pendingChange": {
         "proposedValue": "2027-01-04",
         "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-        "seenOn": "2026-11-30",
-        "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"upload pre-screen materials by January 4\") and the auditions-sands page (\"in-person audition or interview by January 4\"), plus the Dyson/School of Performing Arts page (redirect target of the stale performingarts.pace.edu/audition-dates URL), which also now reads \"January 4: Pre-screen Deadline.\" Reconfirmed 2026-11-30, now the FOURTH consecutive weekly refresh to see Jan 4 across four different Pace pages; a human should strongly consider accepting this proposedValue."
+        "seenOn": "2026-12-28",
+        "note": "Key Dates page still reads \"January 4: Final Date to submit a pre-screen for Sands College of Performing Arts\" — one day later than the stored Jan 3 value. Also reconfirmed via pace.edu/sands/admissions (\"January 4: Pre-screen Deadline - all pre-screens must be in by this date\"). Reconfirmed 2026-12-28, now the SIXTH consecutive weekly refresh to see Jan 4 across multiple Pace pages; a human should strongly consider accepting this proposedValue."
       }
     },
     "prescreenRequired": {
       "value": true,
       "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/program-specific-requirements/auditions-sands",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Not gated in the usual sense: after the pre-screen, dancers must attend a scheduled audition (pick date on Acceptd). Reconfirmed 2026-09-21 via pace.edu/sands/admissions 5-step process (Academic Application -> Audition/Portfolio Upload -> Callback Decision -> Live Audition/Interview -> Decision Letter).",
+      "note": "Not gated in the usual sense: after the pre-screen, dancers must attend a scheduled audition (pick date on Acceptd). Reconfirmed 2026-09-21 via pace.edu/sands/admissions 5-step process (Academic Application -> Audition/Portfolio Upload -> Callback Decision -> Live Audition/Interview -> Decision Letter). Reconfirmed again 2026-12-28.",
       "pendingChange": null
     },
     "videoSpec": {
@@ -252,9 +252,9 @@
         }
       ],
       "sourceUrl": "https://www.pace.edu/sands/admissions",
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "carried_from_2026",
-      "note": "Reconfirmed via pace.edu/sands/admissions: 'Commercial Dance BFA: Two arabesque photos, solo dance video under two minutes, ballet and jazz instructional video recordings, optional wild card.' Added the arabesque-photo requirement, not previously captured. No cycle year stated on page.",
+      "note": "Reconfirmed via pace.edu/sands/admissions: 'Commercial Dance BFA: Two arabesque photos, solo dance video under two minutes, ballet and jazz instructional video recordings, optional wild card.' Added the arabesque-photo requirement, not previously captured. No cycle year stated on page. Reconfirmed again 2026-12-28.",
       "pendingChange": null
     }
   },
@@ -434,9 +434,9 @@
     "fafsaRequired": {
       "value": true,
       "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "confirmed_2027",
-      "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section, lists 'November 15: Early Decision FAFSA Priority Deadline,' 'December 1: Early Action FAFSA priority Deadline,' and 'February 15: Regular Decision FAFSA Priority Deadline' — confirming FAFSA applies to the Fall 2027 cycle across all three plans.",
+      "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section, lists 'November 15: Early Decision FAFSA Priority Deadline,' 'December 1: Early Action FAFSA priority Deadline,' and 'February 15: Regular Decision FAFSA Priority Deadline' — confirming FAFSA applies to the Fall 2027 cycle across all three plans. Reconfirmed again 2026-12-21 and 2026-12-28.",
       "pendingChange": null
     },
     "cssProfileRequired": {
@@ -451,9 +451,9 @@
     "priorityDeadline": {
       "value": "2026-11-15",
       "sourceUrl": "https://www.pace.edu/admission-and-aid/undergraduate-admission/how-apply/key-dates-and-deadlines",
-      "lastVerified": "2026-11-30",
+      "lastVerified": "2026-12-28",
       "cycleStatus": "confirmed_2027",
-      "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'November 15: Early Decision FAFSA Priority Deadline.' Separate priority deadlines also listed: Early Action Dec 1, 2026; Regular Decision Feb 15, 2027 (not separately modeled — this field mirrors the ED/earliest priority date).",
+      "note": "Reconfirmed 2026-09-21. Key Dates page, Fall 2027 Admission section: 'November 15: Early Decision FAFSA Priority Deadline.' Separate priority deadlines also listed: Early Action Dec 1, 2026; Regular Decision Feb 15, 2027 (not separately modeled — this field mirrors the ED/earliest priority date). Reconfirmed again 2026-12-21 and 2026-12-28.",
       "pendingChange": null
     },
     "url": "https://www.pace.edu/admission-and-aid/financial-aid"

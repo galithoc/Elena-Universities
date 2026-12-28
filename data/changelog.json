@@ -566,6 +566,99 @@
       "text": "Weekly refresh: re-verified sources across all 9 schools. Arizona, Chapman, LMU, NYU Tisch, SUNY Purchase, and USC Kaufman's previously confirmed deadlines, fees, video specs, and audition dates all reconfirmed unchanged this pass (lastVerified bumped). Fordham's general fordham.edu pages remain bot-blocked (CAS login gateway).",
       "refs": [],
       "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261221-1",
+      "date": "2026-12-21",
+      "school": "boston-conservatory",
+      "type": "changed",
+      "text": "Dec 21 — Boston Conservatory's audition-dates-and-locations page revised its Atlanta and New York tour stops (Atlanta Jan 3 → Jan 4, 2027; the two New York dates Jan 7/Jan 8 → Jan 6/Jan 7, 2027) and added two new non-EA-eligible Chicago dates not previously tracked: Jan 13, 2027, and Jan 22, 2027 (the IABD convention, which requires separate IABD registration). Both the Contemporary Dance and Commercial Dance audition entries' notes were updated with the corrected full schedule; the earliest/canonical date (Nov 14, 2026) is unchanged.",
+      "refs": [
+        "auditions[aud-contemp].date",
+        "auditions[aud-commercial].date"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261221-2",
+      "date": "2026-12-21",
+      "school": "suny-purchase",
+      "type": "new",
+      "text": "Dec 21 — SUNY Purchase's dance admissions/audition page now lists a fifth Fall 2027 audition option not previously tracked: an off-campus date in Chicago, IL on Saturday, January 23, 2027 (alongside the four Westchester on-campus dates). Added as a new audition entry (id 'aud-chicago'); needs a human spot-check on venue/format before relying on it for travel planning.",
+      "refs": [
+        "auditions[aud-chicago]"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261221-3",
+      "date": "2026-12-21",
+      "school": "pace",
+      "type": "proposed",
+      "text": "Dec 21 — Pace's Key Dates page still reads Jan 4, 2027 for the Sands pre-screen deadline, now the FIFTH consecutive weekly refresh to see this (also reconfirmed via sands/admissions, auditions-sands, and the Dyson/School of Performing Arts page). pendingChange left in place for a human to accept; stored value remains Jan 3, 2027 pending that decision.",
+      "refs": [
+        "rounds[ed].artsSupplementDeadline",
+        "rounds[final].artsSupplementDeadline",
+        "rounds[ea].artsSupplementDeadline",
+        "artisticSupplement.deadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261221-4",
+      "date": "2026-12-21",
+      "school": "fordham-ailey",
+      "type": "note",
+      "text": "Dec 21 — Ailey/Fordham's apply page still reads \"Applications have closed\" for first-year and shows only transfer-cycle dates (Jan-Apr 2027); the Nov 6 (Ailey) / Nov 8 (Fordham) split-deadline pendingChange remains unresolved for a fifth consecutive check.",
+      "refs": [
+        "rounds[priority].academicDeadline",
+        "rounds[priority].artsSupplementDeadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261221-5",
+      "date": "2026-12-21",
+      "school": null,
+      "type": "note",
+      "text": "Weekly refresh: re-verified sources across all 9 schools. Boston Conservatory's audition tour schedule shifted (Atlanta/NY dates moved, two new Chicago dates added) and SUNY Purchase gained a newly-published fifth audition location (Chicago, Jan 23, 2027). Fordham/Ailey's split-deadline pendingChange and Pace's Jan 3 vs Jan 4 pendingChange both remain unresolved, still awaiting a human decision. Arizona, Chapman, LMU, NYU Tisch, and USC Kaufman's previously confirmed deadlines, fees, video specs, and audition dates all reconfirmed unchanged this pass (lastVerified bumped). USC Kaufman's portfolio page is no longer a placeholder and now has full Fall-2027 content. Fordham's general fordham.edu pages remain bot-blocked (CAS login gateway).",
+      "refs": [],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261228-1",
+      "date": "2026-12-28",
+      "school": "pace",
+      "type": "proposed",
+      "text": "Dec 28 — Pace's Key Dates page still reads Jan 4, 2027 for the Sands pre-screen deadline, now the SIXTH consecutive weekly refresh to see this (also reconfirmed via sands/admissions). pendingChange left in place for a human to accept; stored value remains Jan 3, 2027 pending that decision.",
+      "refs": [
+        "rounds[ed].artsSupplementDeadline",
+        "rounds[final].artsSupplementDeadline",
+        "rounds[ea].artsSupplementDeadline",
+        "artisticSupplement.deadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261228-2",
+      "date": "2026-12-28",
+      "school": "fordham-ailey",
+      "type": "note",
+      "text": "Dec 28 — Ailey/Fordham's apply page still reads \"Applications have closed\" for first-year and shows only transfer-cycle dates (Jan-Apr 2027); the Nov 6 (Ailey) / Nov 8 (Fordham) split-deadline pendingChange remains unresolved for a sixth consecutive check.",
+      "refs": [
+        "rounds[priority].academicDeadline",
+        "rounds[priority].artsSupplementDeadline"
+      ],
+      "by": "weekly-refresh"
+    },
+    {
+      "id": "cl-20261228-3",
+      "date": "2026-12-28",
+      "school": null,
+      "type": "note",
+      "text": "Weekly refresh: re-verified sources across all 9 schools; no facts changed value this pass. Boston Conservatory, SUNY Purchase, LMU, USC Kaufman, Chapman, NYU Tisch, and the reachable parts of Arizona all reconfirmed unchanged (lastVerified bumped); Boston Conservatory's Jan 20-vs-Jan-21 EA-audition-cutoff discrepancy between its own deadlines and audition-dates-and-locations pages persists. Pace's Jan 3 vs Jan 4 pre-screen pendingChange and Fordham/Ailey's Nov 6/Nov 8 split-deadline pendingChange both remain unresolved, still awaiting a human decision. dance.arizona.edu was unreachable this session (repeated fetch timeouts) — its artsSupplementDeadline, fee, and deadline facts could not be re-checked and are carried forward unchanged; www.arizona.edu's general deadlines page was reachable and reconfirmed. Fordham's general fordham.edu pages remain bot-blocked (CAS login gateway).",
+      "refs": [],
+      "by": "weekly-refresh"
     }
   ]
 }
